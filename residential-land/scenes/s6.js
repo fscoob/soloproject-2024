@@ -243,10 +243,10 @@ MOTION.scene({ id: 's6',
     const rk = ctx.at(t, tR - 0.08, tR + 0.25, 'backOut');
     if (rk > 0.01) {
       X.save(); X.translate(540, 470); X.scale(2.2 - 1.2 * rk, 2.2 - 1.2 * rk); X.globalAlpha = CL(rk * 2);
-      ctx.text(X, 'رشوة', 0, 0, { family: 'display', size: 220, color: P.acc, stroke: { width: 14, color: '#fff' } });
+      ctx.text(X, 'رشوة', 0, 0, { family: 'display', size: 220, color: P.bad, stroke: { width: 14, color: '#fff' } });
       X.restore();
       const nk = ctx.at(t, tR + 0.15, tR + 0.6, 'expoOut');
-      X.save(); X.strokeStyle = P.acc; X.lineWidth = 26; X.globalAlpha = nk; X.lineCap = 'round';
+      X.save(); X.strokeStyle = P.bad; X.lineWidth = 26; X.globalAlpha = nk; X.lineCap = 'round';
       X.beginPath(); X.arc(430, 830, 190, -Math.PI / 2, -Math.PI / 2 + 6.283 * nk); X.stroke();
       if (nk > 0.5) { const q = (nk - 0.5) * 2; X.beginPath(); X.moveTo(430 - 134, 830 - 134); X.lineTo(430 - 134 + 268 * q, 830 - 134 + 268 * q); X.stroke(); }
       X.restore();
@@ -254,7 +254,7 @@ MOTION.scene({ id: 's6',
     // "they did it" arrows pointing to the jumpers (small dark people)
     const hk = POP(ctx, t, WS(ctx, 'l9', 7) - 0.1);
     for (let j = 0; j < 3; j++) PERSON(X, 760 + j * 80, 1170, 70, P.ink, hk);
-    if (hk > 0.01) { X.save(); X.fillStyle = P.acc; X.globalAlpha = CL(hk); for (let j = 0; j < 3; j++) rr(X, 760 + j * 80 - 20, 1170 - 56, 40, 12, 6), X.fill(); X.restore(); }
+    if (hk > 0.01) { X.save(); X.fillStyle = P.bad; X.globalAlpha = CL(hk); for (let j = 0; j < 3; j++) rr(X, 760 + j * 80 - 20, 1170 - 56, 40, 12, 6), X.fill(); X.restore(); }
     X.restore();
     CAPTION(ctx, t, ['l9']);
   } });

@@ -134,7 +134,33 @@
   46.0,
   48.0
  ],
- "sections": [],
+ "sections": [
+  {
+   "name": "intro",
+   "start": 0.0,
+   "end": 11.735
+  },
+  {
+   "name": "build",
+   "start": 11.735,
+   "end": 29.535
+  },
+  {
+   "name": "drop",
+   "start": 29.535,
+   "end": 33.805
+  },
+  {
+   "name": "break",
+   "start": 33.805,
+   "end": 43.765
+  },
+  {
+   "name": "outro",
+   "start": 43.765,
+   "end": 48.7325
+  }
+ ],
  "scenes": [
   {
    "id": "s1",

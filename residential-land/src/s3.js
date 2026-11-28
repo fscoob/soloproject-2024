@@ -19,8 +19,8 @@ MOTION.scene({ id: 's3',
       const yy = LERP(1180, 690, E.cubicInOut(jk)) - Math.sin(Math.PI * jk) * 380;
       PERSON(X, jx, yy, 84, P.ink, CL(ek * 2));
       // masks
-      X.save(); X.fillStyle = P.acc; X.globalAlpha = CL(ek * 2); rr(X, jx - 24, yy - 62, 48, 14, 7); X.fill(); X.restore();
-      if (jk > 0 && jk < 1) { const q = CL(jk * 1.2); ctx.drawPath(X, [[baseX, 1100], [400, 520], [760 + j * 40, 640]], q, { width: 6, color: P.acc, smooth: true }); }
+      X.save(); X.fillStyle = P.bad; X.globalAlpha = CL(ek * 2); rr(X, jx - 24, yy - 62, 48, 14, 7); X.fill(); X.restore();
+      if (jk > 0 && jk < 1) { const q = CL(jk * 1.2); ctx.drawPath(X, [[baseX, 1100], [400, 520], [760 + j * 40, 640]], q, { width: 6, color: P.bad, smooth: true }); }
     }
     // warning triangle on "يتحايلون"
     const wk = POP(ctx, t, tH - 0.05);
@@ -36,7 +36,7 @@ MOTION.scene({ id: 's3',
         X.fillStyle = '#fff'; X.shadowColor = 'rgba(31,42,68,.2)'; X.shadowBlur = 20; rr(X, -150, -90, 300, 180, 20); X.fill(); X.shadowColor = 'transparent';
         X.fillStyle = P.lav; for (let l = 0; l < 4; l++) rr(X, -110, -50 + l * 32, 220 - (l % 2) * 60, 12, 6), X.fill();
         X.restore(); });
-      if (tear > 0) { X.save(); X.strokeStyle = P.acc; X.lineWidth = 14; X.lineCap = 'round'; X.globalAlpha = tear;
+      if (tear > 0) { X.save(); X.strokeStyle = P.bad; X.lineWidth = 14; X.lineCap = 'round'; X.globalAlpha = tear;
         X.beginPath(); X.moveTo(440, 1120); X.lineTo(640, 1300); X.moveTo(640, 1120); X.lineTo(440, 1300); X.stroke(); X.restore(); }
     }
     CAPTION(ctx, t, ['l5']);

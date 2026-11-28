@@ -7,16 +7,17 @@
  "beatsPerBar": 4,
  "beatOffset": 0,
  "palette": {
-  "bg": "#FFF9EE",
-  "ink": "#1F2A44",
-  "acc": "#FF6B4A",
-  "clay": "#14B8A6",
-  "hi": "#FFC93C",
-  "mut": "#8A93A8",
-  "sky": "#4CA9FF",
-  "pink": "#FF8FB1",
-  "leaf": "#7ED957",
-  "lav": "#9B8CFF"
+  "bg": "#E7E7E7",
+  "ink": "#1D2B2A",
+  "acc": "#0E9785",
+  "clay": "#0B6F62",
+  "hi": "#E7CD96",
+  "mut": "#7E8A88",
+  "sky": "#4FB8A9",
+  "pink": "#D4B475",
+  "leaf": "#0E9785",
+  "lav": "#9ED6CC",
+  "bad": "#D9534F"
  },
  "fonts": {
   "display": "Lalezar",
@@ -126,6 +127,44 @@
     "dur": 0.4,
     "dir": "rtl"
    }
+  }
+ ],
+ "music": {
+  "key": "D",
+  "scale": "minor",
+  "progression": [
+   0,
+   5,
+   3,
+   4
+  ],
+  "level": -10,
+  "duck": -5,
+  "top": {
+   "hat": 12,
+   "pluck": 2
+  }
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "at": 0
+  },
+  {
+   "name": "build",
+   "at": "scene:s3"
+  },
+  {
+   "name": "drop",
+   "at": "scene:s6"
+  },
+  {
+   "name": "break",
+   "at": "scene:s7"
+  },
+  {
+   "name": "outro",
+   "at": "line:l12"
   }
  ]
 }

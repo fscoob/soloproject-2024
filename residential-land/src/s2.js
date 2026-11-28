@@ -35,7 +35,7 @@ MOTION.scene({ id: 's2',
     const kIn = CL((t - tK + 0.1) / 0.25), kOut = OUT(ctx, t, tQ - 0.3);
     if (kIn > 0 && kOut > 0) {
       X.save(); X.globalAlpha = kIn * kOut;
-      X.fillStyle = 'rgba(255,249,238,.85)'; rr(X, 90, 300, 900, 210, 40); X.fill();
+      X.fillStyle = 'rgba(255,255,255,.85)'; rr(X, 90, 300, 900, 210, 40); X.fill();
       ctx.text.drawKashida(X, 'بالآلاف', 540, 420, 820, { family: 'display', size: 170, color: P.acc }, ctx.at(t, tK, tM, 'cubicInOut'));
       X.restore();
     }
