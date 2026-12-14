@@ -1,0 +1,11 @@
+{
+  "name": "زهرتي — الطلبات",
+  "short_name": "زهرتي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef2fb",
+  "theme_color": "#1b3a8c",
+  "icons": [{ "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اطلب من زهرتي</title>
+<meta name="theme-color" content="#1b3a8c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg">
+<link rel="apple-touch-icon" href="/static/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <span class="logo">زهرتي</span>
+  <small>اطلب باقتك، وتجمع نقاطاً مع كل طلب</small>
+</header>
+<main>
+  <form id="f" class="card" novalidate>
+    <h2 style="margin-bottom:14px">طلب جديد</h2>
+    <div class="grid">
+      <label>الاسم *<input id="name" name="name" required autocomplete="name"></label>
+      <label>رقم الجوال *<input id="phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></label>
+      <label>نوع الباقة *<select id="product" name="product" required></select></label>
+      <label>الكمية<input id="quantity" name="quantity" type="number" min="1" max="50" value="1"></label>
+      <label>المناسبة<select id="occasion" name="occasion"><option value="">اختر</option></select></label>
+      <label>اسم المستلم<input id="recipient" name="recipient"></label>
+      <label>تاريخ التوصيل<input id="delivery_date" name="delivery_date" type="date"></label>
+      <label>وقت التوصيل<select id="delivery_time" name="delivery_time">
+        <option value="">أي وقت</option><option>صباحاً</option><option>ظهراً</option><option>عصراً</option><option>مساءً</option>
+      </select></label>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <label>عنوان التوصيل<textarea id="address" name="address" placeholder="الحي، الشارع، رقم المنزل"></textarea></label>
+      <label>رسالة البطاقة<textarea id="card_message" name="card_message" maxlength="300"></textarea></label>
+    </div>
+    <details style="margin-top:14px">
+      <summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">بيانات اختيارية للمسابقات والهدايا</summary>
+      <div class="grid" style="margin-top:8px">
+        <label>البريد الإلكتروني<input id="email" name="email" type="email" autocomplete="email"></label>
+        <label>تاريخ ميلادك (لهدية عيد ميلادك)<input id="birthday" name="birthday" type="date"></label>
+      </div>
+      <label style="margin-top:14px">ملاحظات<textarea id="notes" name="notes"></textarea></label>
+    </details>
+    <label class="check" style="margin-top:16px"><input id="consent" name="consent" type="checkbox"> أوافق على حفظ بياناتي والتواصل معي بخصوص المسابقات والعروض</label>
+    <div id="msg" class="msg" role="status"></div>
+    <button class="btn" id="send" style="margin-top:16px;width:100%">إرسال الطلب</button>
+  </form>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const fill = (sel, items) => items.forEach(t => { const o = document.createElement('option'); o.textContent = t; o.value = t; sel.appendChild(o); });
+  fetch('/api/config').then(r => r.json()).then(c => { fill($('product'), c.products); fill($('occasion'), c.occasions); });
+
+  // تذكّر الاسم والجوال على نفس الجهاز لتسهيل الطلب القادم
+  try { const m = JSON.parse(localStorage.getItem('zahrati-me') || '{}'); if (m.name) $('name').value = m.name; if (m.phone) $('phone').value = m.phone; } catch (e) {}
+
+  const show = (text, ok) => { const m = $('msg'); m.textContent = text; m.className = 'msg on ' + (ok ? 'ok' : 'bad'); };
+
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData($('f')));
+    data.consent = $('consent').checked;
+    $('send').disabled = true;
+    try {
+      const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json();
+      if (r.ok) {
+        show(`تم استلام طلبك رقم ${j.order_id}. رصيدك الآن ${j.points} نقطة. سنتواصل معك قريباً.`, true);
+        try { localStorage.setItem('zahrati-me', JSON.stringify({ name: data.name, phone: data.phone })); } catch (e) {}
+        ['recipient', 'address', 'card_message', 'notes', 'delivery_date'].forEach(k => $(k).value = '');
+        $('quantity').value = 1;
+      } else {
+        show((j.errors || [j.error || 'حدث خطأ']).join('، '), false);
+      }
+    } catch (err) {
+      show('تعذّر الاتصال بالخادم، حاول مرة أخرى.', false);
+    } finally {
+      $('send').disabled = false;
+    }
+  });
+}
+</script>
+</body>
+</html>
