@@ -24,6 +24,7 @@ import sqlite3
 import sys
 import threading
 import time
+import webbrowser
 from http import cookies
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -34,6 +35,7 @@ BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 DEFAULT_DB = BASE_DIR / "zahrati.db"
 
+ON_IOS = sys.platform == "ios" or "Pythonista" in sys.executable
 SHOP_NAME = "زهرتي"
 POINTS_PER_ORDER = 10          # نقاط تُضاف للعميل مع كل طلب جديد
 SESSION_HOURS = 12             # مدة بقاء دخول المدير
@@ -387,6 +389,9 @@ def make_handler(app):
                 return self.static(p[len("/static/"):])
             if p == "/manifest.webmanifest":
                 return self.static("manifest.webmanifest")
+            if p == "/sw.js":
+                # يُقدَّم من الجذر حتى يغطي التطبيق كله
+                return self.static("sw.js")
             if p == "/api/config":
                 return self.send(200, {"shop": SHOP_NAME, "products": PRODUCTS,
                                        "occasions": OCCASIONS, "statuses": STATUSES,
@@ -519,10 +524,23 @@ def main(argv=None):
     ap.add_argument("--port", type=int, default=int(os.environ.get("ZAHRATI_PORT", "8000")))
     ap.add_argument("--db", default=os.environ.get("ZAHRATI_DB", str(DEFAULT_DB)))
     ap.add_argument("--set-password", help="تعيين كلمة مرور لوحة الإدارة")
-    args = ap.parse_args(argv)
+    ap.add_argument("--open", action="store_true", help="فتح لوحة الإدارة في المتصفح تلقائياً")
+    # في Pythonista (آيفون/آيباد) لا توجد سطر أوامر، فنفتح المتصفح تلقائياً
+    args = ap.parse_args(argv if argv is not None else ([] if ON_IOS else None))
+    if ON_IOS:
+        args.open = True
 
     app = App(args.db, args.set_password or os.environ.get("ZAHRATI_ADMIN_PASSWORD"))
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(app))
+    try:
+        server = ThreadingHTTPServer((args.host, args.port), make_handler(app))
+    except OSError:
+        print(f"\n  المنفذ {args.port} مستخدم: التطبيق يعمل غالباً في نافذة أخرى.")
+        print(f"  افتح http://localhost:{args.port}/admin أو شغّله بمنفذ آخر: --port 8001\n")
+        if args.open:
+            webbrowser.open(f"http://localhost:{args.port}/admin")
+        return
+    if args.open:
+        threading.Timer(0.8, webbrowser.open, [f"http://localhost:{args.port}/admin"]).start()
     ip = local_ip()
     print(f"\n  {SHOP_NAME} يعمل الآن")
     print(f"  على هذا الجهاز:     http://localhost:{args.port}")
