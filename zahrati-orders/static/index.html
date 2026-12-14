@@ -73,6 +73,13 @@
       const j = await r.json();
       if (r.ok) {
         show(`تم استلام طلبك رقم ${j.order_id}. رصيدك الآن ${j.points} نقطة. سنتواصل معك قريباً.`, true);
+        if (j.whatsapp_url) {
+          // زر يفتح واتساب برسالة الطلب جاهزة لرقم المتجر، للتأكيد السريع
+          const a = document.createElement('a');
+          a.href = j.whatsapp_url; a.target = '_blank'; a.rel = 'noopener';
+          a.className = 'btn wa'; a.textContent = 'أرسل الطلب على واتساب';
+          $('msg').append(document.createElement('br'), a);
+        }
         try { localStorage.setItem('zahrati-me', JSON.stringify({ name: data.name, phone: data.phone })); } catch (e) {}
         ['recipient', 'address', 'card_message', 'notes', 'delivery_date'].forEach(k => $(k).value = '');
         $('quantity').value = 1;

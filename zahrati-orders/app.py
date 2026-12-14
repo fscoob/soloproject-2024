@@ -25,10 +25,12 @@ import sys
 import threading
 import time
 import webbrowser
+from contextlib import contextmanager
 from http import cookies
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, urlparse
+from urllib.request import urlopen
 
 # ---------------------------------------------------------------- الإعدادات
 BASE_DIR = Path(__file__).resolve().parent
@@ -40,6 +42,8 @@ SHOP_NAME = "زهرتي"
 POINTS_PER_ORDER = 10          # نقاط تُضاف للعميل مع كل طلب جديد
 SESSION_HOURS = 12             # مدة بقاء دخول المدير
 MAX_BODY = 64 * 1024           # أكبر حجم لطلب واحد
+COUNTRY_CODE = "966"           # رمز الدولة لتحويل أرقام مثل 05xxxxxxxx إلى صيغة واتساب
+CALLMEBOT_URL = "https://api.callmebot.com/whatsapp.php"
 
 # أنواع الباقات التي تظهر للعميل (عدّلها كما تريد)
 PRODUCTS = [
@@ -102,11 +106,17 @@ class DB:
         with self.connect() as c:
             c.executescript(SCHEMA)
 
+    @contextmanager
     def connect(self):
+        """اتصال يحفظ التغييرات عند النجاح ويتراجع عند الخطأ، ثم يُغلق دائماً."""
         conn = sqlite3.connect(self.path, timeout=10)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys = ON")
-        return conn
+        try:
+            with conn:
+                yield conn
+        finally:
+            conn.close()
 
     def setting(self, key, make):
         """يقرأ إعداداً محفوظاً، وإن لم يوجد ينشئه ويحفظه."""
@@ -117,6 +127,11 @@ class DB:
             value = make()
             c.execute("INSERT INTO settings(key, value) VALUES(?, ?)", (key, value))
             return value
+
+    def get_setting(self, key, default=None):
+        with self.connect() as c:
+            row = c.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
+        return row["value"] if row else default
 
     def set_setting(self, key, value):
         with self.lock, self.connect() as c:
@@ -193,6 +208,63 @@ def validate_order(data):
         "notes": text(data.get("notes"), 500) or None,
     }
     return clean, errors
+
+
+# ------------------------------------------------------------------ واتساب
+def intl_phone(value, country=COUNTRY_CODE):
+    """يحوّل الرقم لصيغة واتساب الدولية بدون + (مثل 9665xxxxxxxx)."""
+    digits = re.sub(r"\D", "", str(value or "").translate(ARABIC_DIGITS))
+    if digits.startswith("00"):
+        digits = digits[2:]
+    elif digits.startswith("0"):
+        digits = country + digits[1:]
+    return digits if 8 <= len(digits) <= 15 else None
+
+
+def wa_link(phone, message):
+    number = intl_phone(phone)
+    return f"https://wa.me/{number}?text={quote(message)}" if number else None
+
+
+def order_message(order_id, o, points=None):
+    lines = [
+        f"طلب جديد رقم {order_id} — {SHOP_NAME}",
+        f"العميل: {o['name']} ({o['phone']})",
+        f"الطلب: {o['product']} × {o['quantity']}",
+    ]
+    for label, key in (("المناسبة", "occasion"), ("المستلم", "recipient"),
+                       ("العنوان", "address"), ("التاريخ", "delivery_date"),
+                       ("الوقت", "delivery_time"), ("البطاقة", "card_message"),
+                       ("ملاحظات", "notes")):
+        if o.get(key):
+            lines.append(f"{label}: {o[key]}")
+    if points is not None:
+        lines.append(f"نقاط العميل: {points}")
+    return "\n".join(lines)
+
+
+def send_whatsapp(db, message):
+    """يرسل رسالة لواتساب صاحب المتجر عبر CallMeBot. يرجع (نجح؟، وصف)."""
+    phone = intl_phone(db.get_setting("wa_phone"))
+    key = db.get_setting("callmebot_key")
+    if not phone or not key:
+        return False, "الإشعار التلقائي غير مفعّل: أضف رقم واتساب المتجر ومفتاح CallMeBot"
+    url = f"{CALLMEBOT_URL}?phone={phone}&text={quote(message)}&apikey={quote(key)}"
+    try:
+        with urlopen(url, timeout=20) as r:
+            body = r.read(2000).decode("utf-8", "replace")
+        ok = r.status == 200 and "error" not in body.lower()
+        result = (ok, "تم الإرسال" if ok else "رفضت الخدمة الرسالة: " + re.sub(r"<[^>]+>", " ", body)[:200].strip())
+    except Exception as e:  # الشبكة أو الخدمة: لا نوقف الطلب بسببها
+        result = (False, f"تعذّر الاتصال بخدمة الإشعار: {e.__class__.__name__}")
+    db.set_setting("wa_last", json.dumps(
+        {"ok": result[0], "info": result[1], "at": time.strftime("%Y-%m-%d %H:%M")}, ensure_ascii=False))
+    return result
+
+
+def notify_owner_async(db, message):
+    if db.get_setting("wa_phone") and db.get_setting("callmebot_key"):
+        threading.Thread(target=send_whatsapp, args=(db, message), daemon=True).start()
 
 
 # ---------------------------------------------------------------- منطق العمل
@@ -395,7 +467,9 @@ def make_handler(app):
             if p == "/api/config":
                 return self.send(200, {"shop": SHOP_NAME, "products": PRODUCTS,
                                        "occasions": OCCASIONS, "statuses": STATUSES,
-                                       "points_per_order": POINTS_PER_ORDER})
+                                       "points_per_order": POINTS_PER_ORDER,
+                                       "country_code": COUNTRY_CODE,
+                                       "has_whatsapp": bool(intl_phone(db.get_setting("wa_phone")))})
             if p.startswith("/api/admin/"):
                 if not self.is_admin():
                     return self.send(401, {"error": "سجّل الدخول أولاً"})
@@ -409,6 +483,12 @@ def make_handler(app):
                     return self.send(200, list_customers(db, qs.get("q")))
                 if p == "/api/admin/draws":
                     return self.send(200, list_draws(db))
+                if p == "/api/admin/settings":
+                    last = db.get_setting("wa_last")
+                    return self.send(200, {
+                        "wa_phone": db.get_setting("wa_phone", ""),
+                        "callmebot_set": bool(db.get_setting("callmebot_key")),
+                        "last": json.loads(last) if last else None})
                 if p == "/api/admin/eligible":
                     return self.send(200, eligible_customers(
                         db, int(qs.get("min_orders") or 1), qs.get("since") or None,
@@ -440,7 +520,12 @@ def make_handler(app):
                 order, errors = validate_order(data)
                 if errors:
                     return self.send(422, {"errors": errors})
-                return self.send(201, create_order(db, order))
+                result = create_order(db, order)
+                message = order_message(result["order_id"], order, result["points"])
+                notify_owner_async(db, message)
+                # رابط يفتح واتساب العميل برسالة جاهزة لرقم المتجر
+                result["whatsapp_url"] = wa_link(db.get_setting("wa_phone"), message)
+                return self.send(201, result)
 
             if p == "/api/login":
                 stored = db.setting("admin_password", lambda: "")
@@ -493,6 +578,22 @@ def make_handler(app):
                     return self.send(422, {"error": "تاريخ غير صحيح"})
                 return self.send(200, run_draw(db, title, min_orders, since,
                                                data.get("consent_only", True) is not False))
+
+            if p == "/api/admin/settings":
+                wa = text(data.get("wa_phone"), 20)
+                if wa and not intl_phone(wa):
+                    return self.send(422, {"error": "رقم واتساب المتجر غير صحيح"})
+                db.set_setting("wa_phone", wa)
+                key = text(data.get("callmebot_key"), 60)
+                if data.get("clear_key"):
+                    db.set_setting("callmebot_key", "")
+                elif key:  # فارغ = إبقاء المفتاح المحفوظ
+                    db.set_setting("callmebot_key", key)
+                return self.send(200, {"ok": True})
+
+            if p == "/api/admin/whatsapp/test":
+                ok, info = send_whatsapp(db, f"رسالة تجربة من {SHOP_NAME}: الإشعارات تعمل ✅")
+                return self.send(200 if ok else 502, {"ok": ok, "info": info})
 
             if p == "/api/admin/password":
                 new = str(data.get("password", ""))

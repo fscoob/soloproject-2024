@@ -24,6 +24,7 @@ textarea{min-height:80px;resize:vertical}
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 .btn.sm{min-height:38px;padding:0 14px;font-size:14px}
 .btn:disabled{opacity:.6;cursor:wait}
+.btn.wa{background:#1f8f4e;color:#fff;display:inline-flex;align-items:center;text-decoration:none;margin-top:10px}
 .msg{padding:12px 16px;border-radius:12px;margin:12px 0;display:none}
 .msg.on{display:block}
 .msg.ok{background:#e3f4ea;color:#14532d}

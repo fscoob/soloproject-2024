@@ -120,5 +120,112 @@ class AppTest(unittest.TestCase):
         self.assertEqual(json.loads(raw)[0]["name"], evil)
 
 
+class WhatsAppTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.db = zapp.DB(Path(self.tmp.name) / "w.db")
+        self.sent = []
+        self.reply = "Message queued"
+
+        class FakeResp:
+            status = 200
+            def __init__(s, body): s.body = body
+            def read(s, n=-1): return s.body.encode()
+            def __enter__(s): return s
+            def __exit__(s, *a): return False
+
+        def fake_urlopen(url, timeout=None):
+            self.sent.append(url)
+            return FakeResp(self.reply)
+
+        self._orig = zapp.urlopen
+        zapp.urlopen = fake_urlopen
+
+    def tearDown(self):
+        zapp.urlopen = self._orig
+        self.tmp.cleanup()
+
+    def test_intl_phone(self):
+        self.assertEqual(zapp.intl_phone("0501234567"), "966501234567")
+        self.assertEqual(zapp.intl_phone("+966 50 123 4567"), "966501234567")
+        self.assertEqual(zapp.intl_phone("00971501234567"), "971501234567")
+        self.assertEqual(zapp.intl_phone("٠٥٠١٢٣٤٥٦٧"), "966501234567")
+        self.assertIsNone(zapp.intl_phone("123"))
+
+    def test_not_configured_sends_nothing(self):
+        ok, info = zapp.send_whatsapp(self.db, "x")
+        self.assertFalse(ok)
+        self.assertEqual(self.sent, [])
+
+    def test_sends_encoded_message_to_owner(self):
+        self.db.set_setting("wa_phone", "0501234567")
+        self.db.set_setting("callmebot_key", "12345")
+        order = {"name": "سارة & ريم", "phone": "0555555555", "product": "باقة جوري", "quantity": 2,
+                 "card_message": "مبروك"}
+        msg = zapp.order_message(7, order, points=20)
+        ok, _ = zapp.send_whatsapp(self.db, msg)
+        self.assertTrue(ok)
+        url = self.sent[0]
+        self.assertTrue(url.startswith(zapp.CALLMEBOT_URL + "?phone=966501234567&"))
+        self.assertIn("apikey=12345", url)
+        self.assertNotIn("&ريم", url)  # النص مُرمَّز فلا يكسر الرابط
+        last = json.loads(self.db.get_setting("wa_last"))
+        self.assertTrue(last["ok"])
+
+    def test_service_error_is_reported(self):
+        self.db.set_setting("wa_phone", "0501234567")
+        self.db.set_setting("callmebot_key", "bad")
+        self.reply = "APIKey is invalid. Error"
+        ok, info = zapp.send_whatsapp(self.db, "x")
+        self.assertFalse(ok)
+        self.assertIn("رفضت", info)
+
+    def test_wa_link(self):
+        link = zapp.wa_link("0501234567", "طلب 1")
+        self.assertTrue(link.startswith("https://wa.me/966501234567?text="))
+        self.assertIsNone(zapp.wa_link("", "x"))
+
+
+class WhatsAppHttpTest(AppTest):
+    """طلب عبر الخادم: يرجع رابط واتساب ويُرسل إشعار للمتجر."""
+
+    def test_order_returns_link_and_notifies(self):
+        sent = []
+        orig = zapp.urlopen
+
+        class R:
+            status = 200
+            def read(s, n=-1): return b"ok"
+            def __enter__(s): return s
+            def __exit__(s, *a): return False
+
+        zapp.urlopen = lambda url, timeout=None: (sent.append(url), R())[1]
+        try:
+            cookie = self.login()
+            code, _, _ = self.req("/api/admin/settings", {"wa_phone": "12"}, cookie)
+            self.assertEqual(code, 422)
+            self.req("/api/admin/settings", {"wa_phone": "0501234567", "callmebot_key": "k1"}, cookie)
+            _, _, raw = self.req("/api/admin/settings", cookie=cookie)
+            s = json.loads(raw)
+            self.assertEqual(s["wa_phone"], "0501234567")
+            self.assertTrue(s["callmebot_set"])
+            self.assertNotIn("k1", raw)  # المفتاح لا يُعرض أبداً
+            code, _, raw = self.order(phone="0577777777")
+            self.assertEqual(code, 201)
+            self.assertTrue(json.loads(raw)["whatsapp_url"].startswith("https://wa.me/966501234567?text="))
+            for _ in range(50):
+                if sent:
+                    break
+                threading.Event().wait(0.05)
+            self.assertEqual(len(sent), 1)
+            code, _, raw = self.req("/api/admin/whatsapp/test", {}, cookie)
+            self.assertEqual(code, 200)
+            self.req("/api/admin/settings", {"wa_phone": "0501234567", "clear_key": True}, cookie)
+            _, _, raw = self.req("/api/admin/settings", cookie=cookie)
+            self.assertFalse(json.loads(raw)["callmebot_set"])
+        finally:
+            zapp.urlopen = orig
+
+
 if __name__ == "__main__":
     unittest.main()

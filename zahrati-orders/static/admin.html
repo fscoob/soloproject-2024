@@ -73,6 +73,21 @@
     </section>
 
     <section id="t-settings" class="card hide">
+      <h3 style="margin-bottom:8px">إشعارات واتساب</h3>
+      <p style="margin:0 0 12px;color:var(--soft)">يصلك على واتساب إشعار بكل طلب جديد. يعمل عبر خدمة CallMeBot المجانية، وتحتاج تفعيلها مرة واحدة: أرسل من جوالك رسالة <b dir="ltr">I allow callmebot to send me messages</b> إلى رقم CallMeBot المذكور في موقعهم، فيرد عليك بمفتاح (apikey) تضعه هنا.</p>
+      <div class="bar">
+        <label>رقم واتساب المتجر<input id="waphone" inputmode="tel" placeholder="05xxxxxxxx"></label>
+        <label>مفتاح CallMeBot<input id="wakey" autocomplete="off" placeholder="اتركه فارغاً لإبقاء المحفوظ"></label>
+      </div>
+      <div class="bar">
+        <button class="btn sm" id="wasave">حفظ</button>
+        <button class="btn sm ghost" id="watest">إرسال رسالة تجربة</button>
+        <button class="btn sm ghost" id="waclear">حذف المفتاح</button>
+      </div>
+      <div id="wamsg" class="msg" role="status"></div>
+      <p id="walast" style="margin:6px 0 0;color:var(--soft);font-size:14px"></p>
+      <p style="margin:6px 0 0;color:var(--soft);font-size:14px">حتى بدون المفتاح: رقم المتجر وحده يكفي ليظهر للعميل زر «أرسل الطلب على واتساب» بعد كل طلب.</p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
       <h3 style="margin-bottom:12px">تغيير كلمة مرور الإدارة</h3>
       <div class="bar">
         <label>كلمة المرور الجديدة<input id="npw" type="password" autocomplete="new-password" minlength="8"></label>
@@ -110,6 +125,7 @@
     document.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === b));
     document.querySelectorAll('main section').forEach(s => s.classList.toggle('hide', s.id !== 't-' + b.dataset.t));
     if (b.dataset.t === 'draws') loadDraws();
+    if (b.dataset.t === 'settings') loadWa();
   }));
 
   async function loadStats() {
@@ -118,6 +134,40 @@
     [['طلبات اليوم', s.orders_today], ['طلبات جديدة', s.orders_new], ['كل الطلبات', s.orders_total], ['العملاء', s.customers], ['موافقون على المسابقات', s.consented]]
       .forEach(([l, v]) => { const d = el('div'); d.append(el('b', v), el('span', l)); box.append(d); });
   }
+
+  const STATUS_MSG = {
+    'جديد': 'وصلنا طلبك وسنبدأ تجهيزه قريباً',
+    'قيد التجهيز': 'طلبك الآن قيد التجهيز',
+    'تم التوصيل': 'تم توصيل طلبك، نتمنى أن ينال إعجابك',
+    'ملغي': 'تم إلغاء طلبك، تواصل معنا لأي استفسار'
+  };
+  function intl(phone) {
+    let d = String(phone || '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g, '');
+    if (d.startsWith('00')) d = d.slice(2); else if (d.startsWith('0')) d = (cfg.country_code || '966') + d.slice(1);
+    return d;
+  }
+  const waHref = o => `https://wa.me/${intl(o.phone)}?text=${encodeURIComponent(`مرحباً ${o.name}، طلبك رقم ${o.id} من زهرتي (${o.product}): ${STATUS_MSG[o.status] || o.status}.`)}`;
+
+  async function loadWa() {
+    const { data } = await api('/api/admin/settings');
+    $('waphone').value = data.wa_phone || '';
+    $('wakey').placeholder = data.callmebot_set ? 'المفتاح محفوظ — اتركه فارغاً لإبقائه' : 'الصق المفتاح هنا';
+    $('walast').textContent = data.last ? `آخر إشعار: ${data.last.at} — ${data.last.info}` : (data.callmebot_set ? 'لم يُرسل أي إشعار بعد' : 'الإشعار التلقائي غير مفعّل');
+  }
+  const waMsg = (t, ok) => { const m = $('wamsg'); m.textContent = t; m.className = 'msg on ' + (ok ? 'ok' : 'bad'); };
+  $('wasave').addEventListener('click', async () => {
+    const { ok, data } = await api('/api/admin/settings', { wa_phone: $('waphone').value, callmebot_key: $('wakey').value });
+    waMsg(ok ? 'تم الحفظ' : data.error, ok); if (ok) { $('wakey').value = ''; loadWa(); }
+  });
+  $('waclear').addEventListener('click', async () => {
+    await api('/api/admin/settings', { wa_phone: $('waphone').value, clear_key: true }); waMsg('تم حذف المفتاح وإيقاف الإشعار التلقائي', true); loadWa();
+  });
+  $('watest').addEventListener('click', async () => {
+    $('watest').disabled = true; waMsg('جاري الإرسال…', true);
+    const { ok, data } = await api('/api/admin/whatsapp/test', {});
+    waMsg(ok ? 'تم إرسال رسالة التجربة، تحقق من واتساب' : (data.info || data.error), ok);
+    $('watest').disabled = false; loadWa();
+  });
 
   async function loadOrders() {
     const q = new URLSearchParams({ q: $('oq').value, status: $('ostatus').value });
@@ -128,14 +178,17 @@
       const tr = el('tr');
       const sel = el('select'); sel.setAttribute('aria-label', 'حالة الطلب ' + o.id);
       cfg.statuses.forEach(s => { const op = el('option', s); op.value = s; op.selected = s === o.status; sel.append(op); });
-      sel.addEventListener('change', async () => { await api(`/api/admin/orders/${o.id}/status`, { status: sel.value }); loadStats(); });
+      sel.addEventListener('change', async () => { await api(`/api/admin/orders/${o.id}/status`, { status: sel.value }); o.status = sel.value; wa.href = waHref(o); loadStats(); });
+      // زر واتساب العميل برسالة جاهزة حسب حالة الطلب
+      const wa = el('a', 'واتساب العميل', 'btn sm wa'); wa.target = '_blank'; wa.rel = 'noopener'; wa.href = waHref(o);
+      const stCell = el('span'); stCell.style.cssText = 'display:flex;flex-direction:column;gap:6px;align-items:flex-start'; stCell.append(sel, wa);
       tr.append(
         td('#', String(o.id), sub(o.created_at)),
         td('العميل', o.name, sub(o.phone)),
         td('الطلب', `${o.product} × ${o.quantity}`, sub(o.occasion || '')),
         td('التوصيل', o.recipient || '—', sub([o.delivery_date, o.delivery_time, o.address].filter(Boolean).join(' · '))),
         td('البطاقة', o.card_message || '—', sub(o.notes || '')),
-        td('الحالة', sel));
+        td('الحالة', stCell));
       body.append(tr);
     });
   }

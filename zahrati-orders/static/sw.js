@@ -1,6 +1,6 @@
 // عامل الخدمة: يجعل التطبيق قابلاً للتثبيت ويفتح الواجهة بسرعة.
 // الطلبات والبيانات (/api) تذهب دائماً للخادم ولا تُخزَّن.
-const CACHE = 'zahrati-v1';
+const CACHE = 'zahrati-v2';
 const SHELL = ['/', '/admin', '/static/style.css', '/static/icon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', e => {
