@@ -16,7 +16,7 @@
     { "id": "s1", "file": "scenes/s1.js", "lines": ["l1"], "minDur": 2.4 },
     { "id": "s2", "file": "scenes/s2.js", "lines": ["l2"], "transition": { "type": "wipe", "dur": 0.4, "dir": "rtl", "color": "#ff4b2b" } },
     { "id": "s3", "file": "scenes/s3.js", "lines": ["l3", "l4"], "transition": { "type": "push", "dur": 0.4, "dir": "up" } },
-    { "id": "s4", "file": "scenes/s4.js", "lines": ["l5"], "transition": { "type": "glitch", "dur": 0.3 } },
+    { "id": "s4", "file": "scenes/s4.js", "lines": ["l5"], "transition": { "type": "push", "dur": 0.4, "dir": "rtl" } },
     { "id": "s5", "file": "scenes/s5.js", "lines": ["l6"], "transition": { "type": "zoom", "dur": 0.4 } },
     { "id": "s6", "file": "scenes/s6.js", "lines": ["l7"], "transition": { "type": "wipe", "dur": 0.4, "dir": "ltr", "color": "#ff4b2b" } },
     { "id": "s7", "file": "scenes/s7.js", "lines": ["l8"], "minDur": 3.2, "transition": { "type": "iris", "dur": 0.5, "at": [540, 900] } }

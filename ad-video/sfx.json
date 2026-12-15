@@ -1,5 +1,5 @@
 [
- {"type":"whoosh","at":"scene:s2"},{"type":"whoosh","at":"scene:s3"},{"type":"glitch","at":"scene:s4"},
+ {"type":"whoosh","at":"scene:s2"},{"type":"whoosh","at":"scene:s3"},{"type":"whoosh","at":"scene:s4"},{"type":"pop","at":"word:l5:5"},
  {"type":"whoosh","at":"scene:s5"},{"type":"whoosh","at":"scene:s6"},{"type":"riser","at":"scene:s7"},
  {"type":"pop","at":"word:l1:3"},{"type":"tick","at":"word:l3:2"},{"type":"tick","at":"word:l3:3"},{"type":"tick","at":"word:l3:4"},{"type":"tick","at":"word:l4:0"},{"type":"tick","at":"word:l4:1"},
  {"type":"pop","at":"word:l6:3"},{"type":"pop","at":"word:l8:3"}

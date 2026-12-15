@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بروشور أعمال الخط والتصميم</title>
-<meta name="claude:search" content="بروشور وملف أعمال عربي باتجاه من اليمين لليسار لخدمات تصميم الشعارات والخط العربي بأنواعه: النسخ والرقعة والكوفي والديواني والفارسي، والمخطوطات بالرسم والجرافيتي، ومونتاج الفيديو وإنترو الشعار، والقص والنحت بالليزر. فيه مكان فارغ للشعار يمكن رفع صورة فيه، واسم قابل للتعديل، بألوان حبر داكن وأحمر ليزري. Arabic calligraphy and logo design portfolio brochure.">
+<meta name="claude:search" content="بروشور وملف أعمال عربي باتجاه من اليمين لليسار لخدمات تصميم الشعارات والخط العربي بأنواعه: النسخ والرقعة والكوفي والديواني والفارسي، والمخطوطات اليدوية بتأليف متناسق، ومونتاج الفيديو وإنترو الشعار، والقص والنحت بالليزر. فيه مكان فارغ للشعار يمكن رفع صورة فيه، واسم قابل للتعديل، بألوان حبر داكن وأحمر ليزري. Arabic calligraphy and logo design portfolio brochure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500&family=Rakkas&family=Lalezar&family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
@@ -144,7 +144,7 @@ footer{background:var(--deep);color:#ffffff90;text-align:center;padding:22px 16p
       <div class="chips">
         <a href="#logos">تصميم الشعارات</a>
         <a href="#scripts">الخط العربي</a>
-        <a href="#scripts">رسم وجرافيتي</a>
+        <a href="#scripts">مخطوطة يدوية</a>
         <a href="#video">إنترو الشعار</a>
         <a href="#laser">ليزر</a>
       </div>
@@ -201,7 +201,7 @@ footer{background:var(--deep);color:#ffffff90;text-align:center;padding:22px 16p
 <section class="band scr" id="scripts">
   <div class="in">
     <h2>المخطوطات بالخط العربي</h2>
-    <p class="lead">أسماء، آيات، أبيات، عبارات للوحات والجداريات والهدايا — بخط اليد أو رقمياً، بالأسلوب الذي يناسب المعنى والمكان.</p>
+    <p class="lead">أسماء، آيات، أبيات، عبارات للوحات والهدايا — بخط اليد أو رقمياً، بالأسلوب الذي يناسب المعنى والمكان.</p>
     <div class="grid" id="grid"></div>
     <p class="note">الكلمات في البطاقات معاينة بخطوط رقمية قريبة من كل نوع، وتُستبدل بصور أعمالك الفعلية.</p>
   </div>
@@ -299,7 +299,7 @@ footer{background:var(--deep);color:#ffffff90;text-align:center;padding:22px 16p
     {n:'الخط الكوفي',f:"'Reem Kufi',sans-serif",w:'كوفي',d:'هندسي بزوايا حادة، للشعارات والزخارف المعمارية.'},
     {n:'الخط الديواني',f:"Rakkas,serif",w:'ديوان',d:'متداخل ومنحني، للدعوات والأسماء والتصاميم الفاخرة.',x:'المعاينة تقريبية، والديواني الفعلي يُكتب يدوياً'},
     {n:'الخط الفارسي',f:"'Noto Nastaliq Urdu',serif",w:'عشق',d:'انسيابي مائل، للأبيات الشعرية واللوحات الفنية.',s:46},
-    {n:'رسم وجرافيتي',f:"Lalezar,sans-serif",w:'جدار',d:'مخطوطة مرسومة باليد أو بالبخاخ على الجدران والقماش.'}
+    {n:'مخطوطة يدوية',f:"'Aref Ruqaa',serif",w:'تأليف',d:'مخطوطة تُكتب وتُرسم باليد بتأليف متناسق بين الكلمات والفراغ.'}
   ];
   document.getElementById('grid').innerHTML=scripts.map(s=>`<article class="sc"><div class="w" style="font-family:${s.f};${s.s?'font-size:'+s.s+'px':''}">${s.w}</div><div class="t"><h3>${s.n}</h3><p>${s.d}</p>${s.x?`<small>${s.x}</small>`:''}</div></article>`).join('');
 
