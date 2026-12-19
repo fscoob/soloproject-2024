@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+<path d="M0,2 L10,5 L0,8 z" fill="#1d3557"/></marker>
+<pattern id="wood" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="#c9a36b" stroke-width="0.4"/></pattern></defs>
+<style>
+text{font-family:"DejaVu Sans",sans-serif;direction:rtl;unicode-bidi:plaintext}
+.t{fill:#222}.h{fill:#1d3557;font-weight:bold}.s{fill:#666}.d{fill:#1d3557}
+.th{stroke:#222;stroke-width:0.35;fill:none}.dl{stroke:#1d3557;stroke-width:0.18;fill:none}
+.ply{fill:#f3e2c0;stroke:#222;stroke-width:0.4}.frm{fill:#d9a96a;stroke:#222;stroke-width:0.35}
+.hid{fill:none;stroke:#555;stroke-width:0.25;stroke-dasharray:1.5 1}
+.frame{fill:none;stroke:#1d3557;stroke-width:0.6}
+</style>
+<rect x="6.00" y="6.00" width="408.00" height="285.00" class="frame"/>
+<text x="408.00" y="17.00" font-size="7" text-anchor="start" class="h">مخطط تنفيذي — منصة خشبية</text>
+<text x="408.00" y="24.00" font-size="3.2" text-anchor="start" class="s">الأبعاد الكلية: الطول 85 سم × العرض 103 سم × الارتفاع 10 سم   |   جميع الأبعاد بالسنتيمتر</text>
+<line x1="12.00" y1="28.00" x2="408.00" y2="28.00" class="dl"/>
+<text x="343.50" y="36.00" font-size="4" text-anchor="middle" class="h">١) المسقط العلوي (السطح)</text>
+<text x="343.50" y="40.50" font-size="2.6" text-anchor="middle" class="s">مقياس 1:10</text>
+<rect x="292.00" y="48.00" width="103.00" height="85.00" class="ply"/>
+<rect x="292.00" y="52.50" width="4.50" height="76.00" class="hid"/>
+<rect x="324.83" y="52.50" width="4.50" height="76.00" class="hid"/>
+<rect x="357.67" y="52.50" width="4.50" height="76.00" class="hid"/>
+<rect x="390.50" y="52.50" width="4.50" height="76.00" class="hid"/>
+<rect x="292.00" y="48.00" width="103.00" height="4.50" class="hid"/>
+<rect x="292.00" y="128.50" width="103.00" height="4.50" class="hid"/>
+<text x="343.50" y="88.50" font-size="2.6" text-anchor="middle" class="t">لوح خشب أبلكاش (بلاي وود) سماكة 1.8</text>
+<text x="343.50" y="92.50" font-size="2.2" text-anchor="middle" class="s">الخطوط المتقطعة = الهيكل أسفل السطح</text>
+<line x1="292.00" y1="133.00" x2="292.00" y2="141.20" class="dl"/>
+<line x1="395.00" y1="133.00" x2="395.00" y2="141.20" class="dl"/>
+<line x1="292.00" y1="140.00" x2="395.00" y2="140.00" class="dl"/>
+<line x1="292.00" y1="140.00" x2="395.00" y2="140.00" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="343.50" y="139.10" font-size="2.6" text-anchor="middle" class="d">103 (العرض)</text>
+<line x1="292.00" y1="48.00" x2="284.80" y2="48.00" class="dl"/>
+<line x1="292.00" y1="133.00" x2="284.80" y2="133.00" class="dl"/>
+<line x1="286.00" y1="48.00" x2="286.00" y2="133.00" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="285.10" y="90.50" font-size="2.6" text-anchor="middle" class="d" transform="rotate(-90 285.10 90.50)">85 (الطول)</text>
+<text x="211.50" y="36.00" font-size="4" text-anchor="middle" class="h">٢) مسقط الهيكل (بدون السطح)</text>
+<text x="211.50" y="40.50" font-size="2.6" text-anchor="middle" class="s">مقياس 1:10</text>
+<rect x="160.00" y="48.00" width="103.00" height="4.50" class="frm"/>
+<rect x="160.00" y="128.50" width="103.00" height="4.50" class="frm"/>
+<rect x="160.00" y="52.50" width="4.50" height="76.00" class="frm"/>
+<rect x="192.83" y="52.50" width="4.50" height="76.00" class="frm"/>
+<rect x="225.67" y="52.50" width="4.50" height="76.00" class="frm"/>
+<rect x="258.50" y="52.50" width="4.50" height="76.00" class="frm"/>
+<text x="211.50" y="51.25" font-size="2.4" text-anchor="middle" class="t">A</text>
+<text x="211.50" y="131.75" font-size="2.4" text-anchor="middle" class="t">A</text>
+<text x="162.25" y="90.50" font-size="2.4" text-anchor="middle" class="t">B</text>
+<text x="195.08" y="90.50" font-size="2.4" text-anchor="middle" class="t">B</text>
+<text x="227.92" y="90.50" font-size="2.4" text-anchor="middle" class="t">B</text>
+<text x="260.75" y="90.50" font-size="2.4" text-anchor="middle" class="t">B</text>
+<line x1="164.50" y1="133.00" x2="164.50" y2="140.20" class="dl"/>
+<line x1="192.83" y1="133.00" x2="192.83" y2="140.20" class="dl"/>
+<line x1="164.50" y1="139.00" x2="192.83" y2="139.00" class="dl"/>
+<line x1="164.50" y1="139.00" x2="192.83" y2="139.00" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="178.67" y="138.10" font-size="2.3" text-anchor="middle" class="d">28.3</text>
+<line x1="197.33" y1="133.00" x2="197.33" y2="140.20" class="dl"/>
+<line x1="225.67" y1="133.00" x2="225.67" y2="140.20" class="dl"/>
+<line x1="197.33" y1="139.00" x2="225.67" y2="139.00" class="dl"/>
+<line x1="197.33" y1="139.00" x2="225.67" y2="139.00" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="211.50" y="138.10" font-size="2.3" text-anchor="middle" class="d">28.3</text>
+<line x1="230.17" y1="133.00" x2="230.17" y2="140.20" class="dl"/>
+<line x1="258.50" y1="133.00" x2="258.50" y2="140.20" class="dl"/>
+<line x1="230.17" y1="139.00" x2="258.50" y2="139.00" class="dl"/>
+<line x1="230.17" y1="139.00" x2="258.50" y2="139.00" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="244.33" y="138.10" font-size="2.3" text-anchor="middle" class="d">28.3</text>
+<line x1="160.00" y1="133.00" x2="160.00" y2="146.20" class="dl"/>
+<line x1="164.50" y1="133.00" x2="164.50" y2="146.20" class="dl"/>
+<line x1="160.00" y1="145.00" x2="164.50" y2="145.00" class="dl"/>
+<line x1="160.00" y1="145.00" x2="164.50" y2="145.00" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="162.25" y="144.10" font-size="2.1" text-anchor="middle" class="d">4.5</text>
+<line x1="160.00" y1="133.00" x2="160.00" y2="152.20" class="dl"/>
+<line x1="263.00" y1="133.00" x2="263.00" y2="152.20" class="dl"/>
+<line x1="160.00" y1="151.00" x2="263.00" y2="151.00" class="dl"/>
+<line x1="160.00" y1="151.00" x2="263.00" y2="151.00" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="211.50" y="150.10" font-size="2.5" text-anchor="middle" class="d">103</text>
+<line x1="160.00" y1="52.50" x2="152.80" y2="52.50" class="dl"/>
+<line x1="160.00" y1="128.50" x2="152.80" y2="128.50" class="dl"/>
+<line x1="154.00" y1="52.50" x2="154.00" y2="128.50" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="153.10" y="90.50" font-size="2.3" text-anchor="middle" class="d" transform="rotate(-90 153.10 90.50)">76 (طول القطعة B)</text>
+<text x="78.00" y="36.00" font-size="4" text-anchor="middle" class="h">٣) منظور تفصيلي (مفكك)</text>
+<text x="78.00" y="40.50" font-size="2.6" text-anchor="middle" class="s">للتوضيح — بدون مقياس</text>
+<polygon points="75.58,83.39 130.89,115.32 130.89,110.24 75.58,78.31" fill="#c58f4f" stroke="#222" stroke-width="0.2"/>
+<polygon points="133.30,113.93 130.89,115.32 130.89,110.24 133.30,108.85" fill="#c58f4f" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="78.00,76.92 133.30,108.85 130.89,110.24 75.58,78.31" fill="#e7bf85" stroke="#222" stroke-width="0.2"/>
+<polygon points="34.78,106.95 37.19,108.35 37.19,103.27 34.78,101.87" fill="#c58f4f" stroke="#222" stroke-width="0.2"/>
+<polygon points="78.00,84.79 37.19,108.35 37.19,103.27 78.00,79.71" fill="#c58f4f" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="75.58,78.31 78.00,79.71 37.19,103.27 34.78,101.87" fill="#e7bf85" stroke="#222" stroke-width="0.2"/>
+<polygon points="52.41,117.13 54.82,118.53 54.82,113.44 52.41,112.05" fill="#c58f4f" stroke="#222" stroke-width="0.2"/>
+<polygon points="95.63,94.97 54.82,118.53 54.82,113.44 95.63,89.88" fill="#c58f4f" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="93.21,88.49 95.63,89.88 54.82,113.44 52.41,112.05" fill="#e7bf85" stroke="#222" stroke-width="0.2"/>
+<polygon points="70.04,127.31 72.45,128.71 72.45,123.62 70.04,122.23" fill="#c58f4f" stroke="#222" stroke-width="0.2"/>
+<polygon points="113.26,105.15 72.45,128.71 72.45,123.62 113.26,100.06" fill="#c58f4f" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="110.84,98.67 113.26,100.06 72.45,123.62 70.04,122.23" fill="#e7bf85" stroke="#222" stroke-width="0.2"/>
+<polygon points="87.66,137.49 90.08,138.88 90.08,133.80 87.66,132.41" fill="#c58f4f" stroke="#222" stroke-width="0.2"/>
+<polygon points="130.89,115.32 90.08,138.88 90.08,133.80 130.89,110.24" fill="#c58f4f" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="128.47,108.85 130.89,110.24 90.08,133.80 87.66,132.41" fill="#e7bf85" stroke="#222" stroke-width="0.2"/>
+<polygon points="32.36,108.35 87.66,140.28 87.66,135.20 32.36,103.27" fill="#c58f4f" stroke="#222" stroke-width="0.2"/>
+<polygon points="90.08,138.88 87.66,140.28 87.66,135.20 90.08,133.80" fill="#c58f4f" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="34.78,101.87 90.08,133.80 87.66,135.20 32.36,103.27" fill="#e7bf85" stroke="#222" stroke-width="0.2"/>
+<polygon points="32.36,77.23 87.66,109.16 87.66,108.04 32.36,76.11" fill="#dcc394" stroke="#222" stroke-width="0.2"/>
+<polygon points="133.30,82.81 87.66,109.16 87.66,108.04 133.30,81.69" fill="#dcc394" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="78.00,49.76 133.30,81.69 87.66,108.04 32.36,76.11" fill="#f6e7c8" stroke="#222" stroke-width="0.2"/>
+<line x1="78.00" y1="76.92" x2="78.00" y2="50.88" class="hid"/>
+<line x1="133.30" y1="108.85" x2="133.30" y2="82.81" class="hid"/>
+<line x1="87.66" y1="135.20" x2="87.66" y2="109.16" class="hid"/>
+<line x1="32.36" y1="103.27" x2="32.36" y2="77.23" class="hid"/>
+<text x="82.83" y="75.90" font-size="2.4" text-anchor="middle" class="t">السطح 1.8</text>
+<text x="136.30" y="112.39" font-size="2.6" text-anchor="end" class="t">A</text>
+<text x="112.28" y="129.41" font-size="2.6" text-anchor="end" class="t">B</text>
+<text x="343.50" y="160.00" font-size="4" text-anchor="middle" class="h">٤) الواجهة الأمامية</text>
+<text x="343.50" y="164.50" font-size="2.6" text-anchor="middle" class="s">مقياس 1:10</text>
+<rect x="292.00" y="172.00" width="103.00" height="1.80" class="ply"/>
+<rect x="292.00" y="173.80" width="103.00" height="8.20" class="frm"/>
+<line x1="292.00" y1="182.00" x2="292.00" y2="189.20" class="dl"/>
+<line x1="395.00" y1="182.00" x2="395.00" y2="189.20" class="dl"/>
+<line x1="292.00" y1="188.00" x2="395.00" y2="188.00" class="dl"/>
+<line x1="292.00" y1="188.00" x2="395.00" y2="188.00" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="343.50" y="187.10" font-size="2.6" text-anchor="middle" class="d">103</text>
+<line x1="292.00" y1="172.00" x2="285.80" y2="172.00" class="dl"/>
+<line x1="292.00" y1="182.00" x2="285.80" y2="182.00" class="dl"/>
+<line x1="287.00" y1="172.00" x2="287.00" y2="182.00" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="286.10" y="177.00" font-size="2.3" text-anchor="middle" class="d" transform="rotate(-90 286.10 177.00)">10</text>
+<line x1="395.00" y1="172.00" x2="399.00" y2="170.00" class="dl"/>
+<text x="399.50" y="169.60" font-size="2.1" text-anchor="end" class="t">1.8 سطح</text>
+<line x1="395.00" y1="177.00" x2="399.00" y2="180.00" class="dl"/>
+<text x="399.50" y="181.00" font-size="2.1" text-anchor="end" class="t">8.2 هيكل</text>
+<text x="211.50" y="160.00" font-size="4" text-anchor="middle" class="h">٥) الواجهة الجانبية</text>
+<text x="211.50" y="164.50" font-size="2.6" text-anchor="middle" class="s">مقياس 1:10</text>
+<rect x="169.00" y="172.00" width="85.00" height="1.80" class="ply"/>
+<rect x="169.00" y="173.80" width="85.00" height="8.20" class="frm"/>
+<line x1="169.00" y1="182.00" x2="169.00" y2="189.20" class="dl"/>
+<line x1="254.00" y1="182.00" x2="254.00" y2="189.20" class="dl"/>
+<line x1="169.00" y1="188.00" x2="254.00" y2="188.00" class="dl"/>
+<line x1="169.00" y1="188.00" x2="254.00" y2="188.00" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="211.50" y="187.10" font-size="2.6" text-anchor="middle" class="d">85</text>
+<line x1="169.00" y1="172.00" x2="162.80" y2="172.00" class="dl"/>
+<line x1="169.00" y1="182.00" x2="162.80" y2="182.00" class="dl"/>
+<line x1="164.00" y1="172.00" x2="164.00" y2="182.00" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="163.10" y="177.00" font-size="2.3" text-anchor="middle" class="d" transform="rotate(-90 163.10 177.00)">10</text>
+<text x="78.00" y="160.00" font-size="4" text-anchor="middle" class="h">٦) مقطع تفصيلي عند الحافة</text>
+<text x="78.00" y="164.50" font-size="2.6" text-anchor="middle" class="s">مقياس 1:2.5</text>
+<rect x="55.00" y="172.00" width="32.00" height="7.20" class="ply"/>
+<rect x="55.00" y="172.00" width="32.00" height="7.20" fill="url(#wood)" stroke="none"/>
+<rect x="55.00" y="179.20" width="18.00" height="32.80" class="frm"/>
+<line x1="87.00" y1="170.00" x2="87.00" y2="182.20" stroke="#222" stroke-width="0.3" stroke-dasharray="3 1 0.5 1"/>
+<line x1="64.00" y1="172.00" x2="64.00" y2="187.20" class="th"/>
+<line x1="63.00" y1="172.00" x2="65.00" y2="172.00" class="th"/>
+<text x="89.00" y="175.00" font-size="2.1" text-anchor="end" class="t">برغي 3.5×40 مم كل 20 سم + غراء</text>
+<line x1="55.00" y1="172.00" x2="49.80" y2="172.00" class="dl"/>
+<line x1="55.00" y1="179.20" x2="49.80" y2="179.20" class="dl"/>
+<line x1="51.00" y1="172.00" x2="51.00" y2="179.20" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="50.10" y="175.60" font-size="2" text-anchor="middle" class="d" transform="rotate(-90 50.10 175.60)">1.8</text>
+<line x1="55.00" y1="179.20" x2="49.80" y2="179.20" class="dl"/>
+<line x1="55.00" y1="212.00" x2="49.80" y2="212.00" class="dl"/>
+<line x1="51.00" y1="179.20" x2="51.00" y2="212.00" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="50.10" y="195.60" font-size="2" text-anchor="middle" class="d" transform="rotate(-90 50.10 195.60)">8.2</text>
+<line x1="55.00" y1="212.00" x2="55.00" y2="218.20" class="dl"/>
+<line x1="73.00" y1="212.00" x2="73.00" y2="218.20" class="dl"/>
+<line x1="55.00" y1="217.00" x2="73.00" y2="217.00" class="dl"/>
+<line x1="55.00" y1="217.00" x2="73.00" y2="217.00" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="64.00" y="216.10" font-size="2" text-anchor="middle" class="d">4.5</text>
+<text x="408.00" y="222.00" font-size="4" text-anchor="start" class="h">جدول القطع والمواد</text>
+<rect x="240.00" y="225.00" width="168.00" height="7.00" class="ply"/>
+<text x="400.50" y="229.80" font-size="2.7" text-anchor="middle" class="h">الرمز</text>
+<text x="363.00" y="229.80" font-size="2.7" text-anchor="middle" class="h">الوصف</text>
+<text x="316.50" y="229.80" font-size="2.7" text-anchor="middle" class="h">العدد</text>
+<text x="284.00" y="229.80" font-size="2.7" text-anchor="middle" class="h">المقاس (سم)</text>
+<text x="254.00" y="229.80" font-size="2.7" text-anchor="middle" class="h">المقطع (سم)</text>
+<text x="400.50" y="236.80" font-size="2.6" text-anchor="middle" class="t">P</text>
+<text x="363.00" y="236.80" font-size="2.6" text-anchor="middle" class="t">السطح: لوح أبلكاش بلاي وود</text>
+<text x="316.50" y="236.80" font-size="2.6" text-anchor="middle" class="t">1</text>
+<text x="284.00" y="236.80" font-size="2.6" text-anchor="middle" class="t">103 × 85</text>
+<text x="254.00" y="236.80" font-size="2.6" text-anchor="middle" class="t">سماكة 1.8</text>
+<text x="400.50" y="243.80" font-size="2.6" text-anchor="middle" class="t">A</text>
+<text x="363.00" y="243.80" font-size="2.6" text-anchor="middle" class="t">عارضة طولية (أمامية/خلفية)</text>
+<text x="316.50" y="243.80" font-size="2.6" text-anchor="middle" class="t">2</text>
+<text x="284.00" y="243.80" font-size="2.6" text-anchor="middle" class="t">103</text>
+<text x="254.00" y="243.80" font-size="2.6" text-anchor="middle" class="t">4.5 × 8.2</text>
+<text x="400.50" y="250.80" font-size="2.6" text-anchor="middle" class="t">B</text>
+<text x="363.00" y="250.80" font-size="2.6" text-anchor="middle" class="t">عارضة عرضية (طرفين + وسط)</text>
+<text x="316.50" y="250.80" font-size="2.6" text-anchor="middle" class="t">4</text>
+<text x="284.00" y="250.80" font-size="2.6" text-anchor="middle" class="t">76</text>
+<text x="254.00" y="250.80" font-size="2.6" text-anchor="middle" class="t">4.5 × 8.2</text>
+<line x1="240.00" y1="225.00" x2="408.00" y2="225.00" class="th"/>
+<line x1="240.00" y1="232.00" x2="408.00" y2="232.00" class="th"/>
+<line x1="240.00" y1="239.00" x2="408.00" y2="239.00" class="th"/>
+<line x1="240.00" y1="246.00" x2="408.00" y2="246.00" class="th"/>
+<line x1="240.00" y1="253.00" x2="408.00" y2="253.00" class="th"/>
+<line x1="408.00" y1="225.00" x2="408.00" y2="253.00" class="th"/>
+<line x1="393.00" y1="225.00" x2="393.00" y2="253.00" class="th"/>
+<line x1="333.00" y1="225.00" x2="333.00" y2="253.00" class="th"/>
+<line x1="300.00" y1="225.00" x2="300.00" y2="253.00" class="th"/>
+<line x1="268.00" y1="225.00" x2="268.00" y2="253.00" class="th"/>
+<line x1="240.00" y1="225.00" x2="240.00" y2="253.00" class="th"/>
+<text x="408.00" y="259.00" font-size="2.5" text-anchor="start" class="t">مثبتات: براغي خشب 5×80 مم (2 لكل وصلة في الهيكل)، براغي 3.5×40 مم للسطح، غراء خشب.</text>
+<text x="408.00" y="264.00" font-size="2.5" text-anchor="start" class="s">اختياري: 4–6 قطع لباد/مطاط أسفل المنصة لحماية الأرضية.</text>
+<text x="228.00" y="222.00" font-size="4" text-anchor="start" class="h">ملاحظات للنجار</text>
+<text x="228.00" y="229.00" font-size="2.55" text-anchor="start" class="t">١. الارتفاع الكلي 10 سم = سطح 1.8 + هيكل 8.2. إذا تغيّرت سماكة السطح،</text>
+<text x="228.00" y="234.60" font-size="2.55" text-anchor="start" class="t">    يُعدَّل ارتفاع الهيكل بحيث يبقى المجموع 10 سم.</text>
+<text x="228.00" y="240.20" font-size="2.55" text-anchor="start" class="t">٢. العوارض B تُركَّب بين العوارض A وتُثبَّت بالغراء والبراغي من الخارج.</text>
+<text x="228.00" y="245.80" font-size="2.55" text-anchor="start" class="t">٣. توزيع العوارض B بمسافات متساوية (28.3 سم صافي بين كل عارضتين).</text>
+<text x="228.00" y="251.40" font-size="2.55" text-anchor="start" class="t">٤. السطح يغطي الهيكل بالكامل بدون بروز (حواف مستوية مع الهيكل).</text>
+<text x="228.00" y="257.00" font-size="2.55" text-anchor="start" class="t">٥. تنعيم السطح والحواف بالصنفرة، وتدوير الحواف الخارجية بنصف قطر ~3 مم.</text>
+<text x="228.00" y="262.60" font-size="2.55" text-anchor="start" class="t">٦. التشطيب: ورنيش أو دهان حسب الرغبة (يُحدَّد مع صاحب الطلب).</text>
+<text x="228.00" y="268.20" font-size="2.55" text-anchor="start" class="t">٧. يُفضَّل خشب جاف ومستقيم، والتأكد من استواء الهيكل وتعامد الزوايا.</text>
+<rect x="12.00" y="270.00" width="140.00" height="17.00" class="th"/>
+<text x="146.00" y="275.00" font-size="2.8" text-anchor="start" class="h">المشروع: منصة خشبية 103 × 85 × 10 سم</text>
+<text x="146.00" y="280.00" font-size="2.5" text-anchor="start" class="t">المادة: خشب طبيعي للهيكل + أبلكاش للسطح</text>
+<text x="146.00" y="285.00" font-size="2.5" text-anchor="start" class="s">التاريخ: 2026/12/19      اللوحة: 1 من 1      ورق A3</text>
+</svg>
