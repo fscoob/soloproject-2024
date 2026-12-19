@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+<path d="M0,2 L10,5 L0,8 z" fill="#1d3557"/></marker>
+<pattern id="wood" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="#c9a36b" stroke-width="0.4"/></pattern>
+<linearGradient id="gtop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8ebcf"/><stop offset="1" stop-color="#ecd3a2"/></linearGradient>
+<linearGradient id="gfront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6a463"/><stop offset="1" stop-color="#b98443"/></linearGradient>
+<linearGradient id="gside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c38e4e"/><stop offset="1" stop-color="#a06f34"/></linearGradient></defs>
+<style>
+text{font-family:"DejaVu Sans",sans-serif;direction:rtl;unicode-bidi:plaintext}
+.t{fill:#222}.h{fill:#1d3557;font-weight:bold}.s{fill:#666}.d{fill:#1d3557}
+.th{stroke:#222;stroke-width:0.35;fill:none}.dl{stroke:#1d3557;stroke-width:0.18;fill:none}
+.ply{fill:#f3e2c0;stroke:#222;stroke-width:0.4}.frm{fill:#d9a96a;stroke:#222;stroke-width:0.35}
+.hid{fill:none;stroke:#555;stroke-width:0.25;stroke-dasharray:1.5 1}
+.frame{fill:none;stroke:#1d3557;stroke-width:0.6}
+</style>
+<rect x="6.00" y="6.00" width="408.00" height="285.00" class="frame"/>
+<text x="408.00" y="17.00" font-size="7" text-anchor="start" class="h">الشكل النهائي للمنصة الخشبية</text>
+<text x="408.00" y="24.00" font-size="3.2" text-anchor="start" class="s">منظور ثلاثي الأبعاد بعد التجميع + طريقة التركيب   |   الأبعاد: 103 × 85 × 10 سم</text>
+<line x1="12.00" y1="28.00" x2="408.00" y2="28.00" class="dl"/>
+<text x="262.00" y="42.00" font-size="4.2" text-anchor="middle" class="h">المنصة بعد التجميع والتشطيب</text>
+<polygon points="255.72,72.72 392.60,151.75 284.60,217.00 150.24,139.42" fill="#000" stroke="#2b1d0e" stroke-width="0" stroke-linejoin="round" opacity="0.10"/>
+<polygon points="391.34,146.67 284.60,208.30 284.60,196.41 391.34,134.78" fill="url(#gside)" stroke="#2b1d0e" stroke-width="0.2" stroke-linejoin="round" />
+<polygon points="391.34,134.78 284.60,196.41 284.60,193.80 391.34,132.17" fill="#e9cf9c" stroke="#2b1d0e" stroke-width="0.2" stroke-linejoin="round" />
+<polygon points="155.26,133.62 284.60,208.30 284.60,196.41 155.26,121.73" fill="url(#gfront)" stroke="#2b1d0e" stroke-width="0.2" stroke-linejoin="round" />
+<polygon points="155.26,121.73 284.60,196.41 284.60,193.80 155.26,119.12" fill="#f1dcaf" stroke="#2b1d0e" stroke-width="0.2" stroke-linejoin="round" />
+<polygon points="262.00,57.50 391.34,132.17 284.60,193.80 155.26,119.12" fill="url(#gtop)" stroke="#2b1d0e" stroke-width="0.3" stroke-linejoin="round" />
+<line x1="259.98" y1="60.46" x2="381.80" y2="130.79" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="255.48" y1="62.42" x2="377.77" y2="133.02" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="260.91" y1="72.06" x2="366.66" y2="133.11" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="254.22" y1="71.33" x2="371.31" y2="138.93" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="243.73" y1="69.90" x2="368.24" y2="141.78" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="249.00" y1="79.43" x2="353.69" y2="139.87" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="235.57" y1="76.12" x2="357.33" y2="146.42" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="239.93" y1="82.98" x2="345.36" y2="143.85" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="225.60" y1="80.03" x2="344.50" y2="148.68" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="228.23" y1="85.80" x2="347.26" y2="154.53" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="218.24" y1="84.32" x2="332.15" y2="150.09" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="220.25" y1="91.13" x2="336.82" y2="158.43" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="216.43" y1="93.77" x2="323.86" y2="155.79" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="211.49" y1="95.51" x2="326.93" y2="162.16" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="206.72" y1="96.92" x2="327.13" y2="166.44" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="208.95" y1="102.27" x2="325.40" y2="169.50" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="202.56" y1="102.72" x2="318.24" y2="169.50" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="195.14" y1="104.30" x2="312.21" y2="171.90" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="185.95" y1="104.81" x2="306.12" y2="174.19" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="190.03" y1="110.06" x2="305.67" y2="176.83" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="187.33" y1="113.61" x2="300.59" y2="178.99" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="185.19" y1="117.58" x2="299.39" y2="183.51" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="171.91" y1="113.50" x2="286.27" y2="179.52" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="166.82" y1="116.58" x2="287.59" y2="186.31" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<line x1="166.93" y1="120.37" x2="288.71" y2="190.68" stroke="#c9a36b" stroke-width="0.25" opacity="0.55"/>
+<ellipse cx="295.97" cy="154.47" rx="10.15" ry="2.61" fill="none" stroke="#b98d55" stroke-width="0.22" opacity="0.5" transform="rotate(30 295.97 154.47)"/>
+<ellipse cx="263.43" cy="156.21" rx="10.15" ry="2.61" fill="none" stroke="#b98d55" stroke-width="0.22" opacity="0.5" transform="rotate(30 263.43 156.21)"/>
+<ellipse cx="197.37" cy="118.49" rx="10.15" ry="2.61" fill="none" stroke="#b98d55" stroke-width="0.22" opacity="0.5" transform="rotate(30 197.37 118.49)"/>
+<line x1="155.26" y1="119.12" x2="284.60" y2="193.80" stroke="#fff6e0" stroke-width="0.6"/>
+<line x1="391.34" y1="132.17" x2="284.60" y2="193.80" stroke="#fff6e0" stroke-width="0.6"/>
+<line x1="143.96" y1="140.15" x2="273.30" y2="214.82" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="207.43" y="180.29" font-size="3.6" text-anchor="middle" class="d" transform="rotate(30 207.43 180.29)">103 سم</text>
+<line x1="402.64" y1="153.20" x2="295.90" y2="214.82" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="350.47" y="186.81" font-size="3.6" text-anchor="middle" class="d" transform="rotate(-30 350.47 186.81)">85 سم</text>
+<line x1="154.26" y1="133.62" x2="148.26" y2="133.62" class="dl"/>
+<line x1="154.26" y1="119.12" x2="148.26" y2="119.12" class="dl"/>
+<line x1="149.26" y1="133.62" x2="149.26" y2="119.12" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="147.76" y="127.38" font-size="3.6" text-anchor="start" class="d">10 سم</text>
+<line x1="290.44" y1="123.22" x2="330.44" y2="93.22" class="dl"/>
+<text x="331.44" y="92.22" font-size="3" text-anchor="end" class="t">سطح أبلكاش 1.8 سم — مصنفر ومدوّر الحواف</text>
+<line x1="311.29" y1="186.95" x2="319.29" y2="220.95" class="dl"/>
+<text x="320.29" y="224.95" font-size="3" text-anchor="start" class="t">هيكل خشبي 8.2 سم (مخفي من الداخل)</text>
+<line x1="194.06" y1="142.83" x2="164.06" y2="168.83" class="dl"/>
+<text x="163.06" y="172.83" font-size="3" text-anchor="start" class="t">حافة السطح مستوية مع الهيكل</text>
+<text x="72.00" y="112.00" font-size="3.8" text-anchor="middle" class="h">طريقة التركيب (منظر مفكك)</text>
+<polygon points="69.27,129.57 131.71,165.62 131.71,159.88 69.27,123.83" fill="#c58f4f" stroke="#222" stroke-width="0.2"/>
+<polygon points="134.44,164.05 131.71,165.62 131.71,159.88 134.44,158.31" fill="#c58f4f" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="72.00,122.26 134.44,158.31 131.71,159.88 69.27,123.83" fill="#e7bf85" stroke="#222" stroke-width="0.2"/>
+<polygon points="23.20,156.18 25.93,157.75 25.93,152.01 23.20,150.44" fill="#c58f4f" stroke="#222" stroke-width="0.2"/>
+<polygon points="72.00,131.15 25.93,157.75 25.93,152.01 72.00,125.41" fill="#c58f4f" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="69.27,123.83 72.00,125.41 25.93,152.01 23.20,150.44" fill="#e7bf85" stroke="#222" stroke-width="0.2"/>
+<polygon points="43.10,167.67 45.83,169.24 45.83,163.50 43.10,161.93" fill="#c58f4f" stroke="#222" stroke-width="0.2"/>
+<polygon points="91.90,142.64 45.83,169.24 45.83,163.50 91.90,136.90" fill="#c58f4f" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="89.18,135.33 91.90,136.90 45.83,163.50 43.10,161.93" fill="#e7bf85" stroke="#222" stroke-width="0.2"/>
+<polygon points="63.01,179.16 65.74,180.73 65.74,174.99 63.01,173.42" fill="#c58f4f" stroke="#222" stroke-width="0.2"/>
+<polygon points="111.81,154.13 65.74,180.73 65.74,174.99 111.81,148.39" fill="#c58f4f" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="109.08,146.82 111.81,148.39 65.74,174.99 63.01,173.42" fill="#e7bf85" stroke="#222" stroke-width="0.2"/>
+<polygon points="82.91,190.65 85.64,192.22 85.64,186.48 82.91,184.91" fill="#c58f4f" stroke="#222" stroke-width="0.2"/>
+<polygon points="131.71,165.62 85.64,192.22 85.64,186.48 131.71,159.88" fill="#c58f4f" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="128.98,158.31 131.71,159.88 85.64,186.48 82.91,184.91" fill="#e7bf85" stroke="#222" stroke-width="0.2"/>
+<polygon points="20.47,157.75 82.91,193.80 82.91,188.06 20.47,152.01" fill="#c58f4f" stroke="#222" stroke-width="0.2"/>
+<polygon points="85.64,192.22 82.91,193.80 82.91,188.06 85.64,186.48" fill="#c58f4f" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="23.20,150.44 85.64,186.48 82.91,188.06 20.47,152.01" fill="#e7bf85" stroke="#222" stroke-width="0.2"/>
+<polygon points="20.47,115.61 82.91,151.66 82.91,150.40 20.47,114.35" fill="#dcc394" stroke="#222" stroke-width="0.2"/>
+<polygon points="134.44,121.91 82.91,151.66 82.91,150.40 134.44,120.65" fill="#dcc394" stroke="#222" stroke-width="0.2" opacity="0.92"/>
+<polygon points="72.00,84.60 134.44,120.65 82.91,150.40 20.47,114.35" fill="#f6e7c8" stroke="#222" stroke-width="0.2"/>
+<line x1="72.00" y1="122.26" x2="72.00" y2="85.86" class="hid"/>
+<line x1="134.44" y1="158.31" x2="134.44" y2="121.91" class="hid"/>
+<line x1="82.91" y1="188.06" x2="82.91" y2="151.66" class="hid"/>
+<line x1="20.47" y1="152.01" x2="20.47" y2="115.61" class="hid"/>
+<text x="77.46" y="115.50" font-size="2.6" text-anchor="middle" class="t">P — السطح</text>
+<text x="136.44" y="161.18" font-size="3" text-anchor="end" class="t">A</text>
+<text x="110.31" y="181.14" font-size="3" text-anchor="end" class="t">B</text>
+<text x="148.00" y="222.00" font-size="3.6" text-anchor="start" class="h">خطوات التنفيذ:</text>
+<text x="148.00" y="229.00" font-size="3" text-anchor="start" class="t">١. تجميع الإطار: العارضتان A مع العارضتين B الطرفيتين.</text>
+<text x="148.00" y="236.00" font-size="3" text-anchor="start" class="t">٢. تركيب العارضتين B الوسطيتين بمسافات متساوية.</text>
+<text x="148.00" y="243.00" font-size="3" text-anchor="start" class="t">٣. التأكد من تعامد الزوايا واستواء الهيكل.</text>
+<text x="148.00" y="250.00" font-size="3" text-anchor="start" class="t">٤. تثبيت السطح P بالغراء والبراغي كل 20 سم.</text>
+<text x="148.00" y="257.00" font-size="3" text-anchor="start" class="t">٥. صنفرة الحواف وتدويرها ثم التشطيب.</text>
+<rect x="12.00" y="270.00" width="140.00" height="17.00" class="th"/>
+<text x="146.00" y="275.00" font-size="2.8" text-anchor="start" class="h">المشروع: منصة خشبية 103 × 85 × 10 سم</text>
+<text x="146.00" y="280.00" font-size="2.5" text-anchor="start" class="t">اللوحة: 2 من 2 — الشكل النهائي</text>
+<text x="146.00" y="285.00" font-size="2.5" text-anchor="start" class="s">التاريخ: 2026/12/19      ورق A3</text>
+</svg>
