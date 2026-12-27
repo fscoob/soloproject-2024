@@ -1,8 +1,8 @@
-const C={bg:'#0f1115',ink:'#f2f0ea',acc:'#e63946',mut:'#8b8f98',card:'#1a1d24',sand:'#d9b77a',hi:'#f2c14e',line:'#2a2e38'};
+const C={bg:'#0b4a30',ink:'#f2f0ea',acc:'#ff4d57',mut:'#8b8f98',card:'#125c3c',sand:'#d9b77a',hi:'#f2c14e',line:'#1f6b48'};
 const PC={a:'#4ea8de',m:'#9d8df1',k:'#d9b77a',j:'#e63946'};
 const WS=(ctx,l,i)=>ctx.wordTime(l,i).s;
 const K=(ctx,t,l,i,d=0.3)=>{const s=ctx.wordTime(l,i).s-0.06;return ctx.at(t,s,s+d,'expoOut');};
-function BG(ctx,tint){const X=ctx.X;X.fillStyle=tint||C.bg;X.fillRect(0,0,1080,1920);X.fillStyle='rgba(255,255,255,0.045)';for(let y=180;y<1740;y+=60)for(let x=30;x<1080;x+=60)X.fillRect(x,y,3,3);}
+function BG(ctx,tint){const X=ctx.X;const g=X.createLinearGradient(0,0,0,1920);g.addColorStop(0,tint||'#0f5c3b');g.addColorStop(1,tint||'#083622');X.fillStyle=g;X.fillRect(0,0,1080,1920);X.fillStyle='rgba(255,255,255,0.045)';for(let y=180;y<1740;y+=60)for(let x=30;x<1080;x+=60)X.fillRect(x,y,3,3);}
 function TX(ctx,s,x,y,k,o){if(k<=0)return;const X=ctx.X;X.save();X.globalAlpha=Math.min(1,k);X.translate(x,y+(1-k)*50);const sc=0.95+0.05*Math.min(1,k);X.scale(sc,sc);ctx.text(X,s,0,0,Object.assign({align:'center',family:'body',weight:900,size:90,color:C.ink},o));X.restore();}
 function PILL(ctx,s,x,y,k,o={}){if(k<=0)return;const X=ctx.X,sz=o.size||44;X.save();X.globalAlpha=Math.min(1,k);X.translate(x,y+(1-k)*30);X.font=ctx.font('body',700,sz);const w=X.measureText(s).width+sz*1.4,h=sz*1.85;X.beginPath();X.roundRect(-w/2,-h/2,w,h,h/2);X.fillStyle=o.bg||C.card;X.fill();if(o.line){X.strokeStyle=o.line;X.lineWidth=3;X.stroke();}ctx.text(X,s,0,sz*0.36,{family:'body',weight:700,size:sz,color:o.color||C.ink,align:'center'});X.restore();}
 function PUSH(ctx,x,y,k,f){if(k<=0)return;const X=ctx.X;X.save();X.globalAlpha=Math.min(1,k);X.translate(x,y);const s=0.92+0.08*Math.min(1,k);X.scale(s,s);f(X);X.restore();}
@@ -24,7 +24,7 @@ function shake(ctx,t,t0,amp=14){const k=ctx.prog(t,t0,t0+0.35);if(k<=0||k>=1)ret
 MOTION.scene({ id:'s11', draw(t,lt,ctx){
 BG(ctx); const X=ctx.X;
 TX(ctx,'وتسجّلت باسمه',540,370,K(ctx,t,'l20',0),{size:90});
-const w=ctx.at(lt,0.05,0.4,'expoOut'); if(w>0){X.save();X.globalAlpha=w;X.translate(540,820+(1-w)*50);X.fillStyle=C.card;X.beginPath();X.roundRect(-420,-260,840,520,26);X.fill();X.fillStyle='#252a34';X.beginPath();X.roundRect(-420,-260,840,80,[26,26,0,0]);X.fill();['#e63946','#f2c14e','#8b8f98'].forEach((c,i)=>{X.fillStyle=c;X.beginPath();X.arc(380-i*40,-220,11,0,7);X.fill();});ctx.text(X,'النظام',-330,-206,{family:'body',weight:800,size:38,color:C.mut,align:'center'});
+const w=ctx.at(lt,0.05,0.4,'expoOut'); if(w>0){X.save();X.globalAlpha=w;X.translate(540,820+(1-w)*50);X.fillStyle=C.card;X.beginPath();X.roundRect(-420,-260,840,520,26);X.fill();X.fillStyle='#0e4f33';X.beginPath();X.roundRect(-420,-260,840,80,[26,26,0,0]);X.fill();['#e63946','#f2c14e','#8b8f98'].forEach((c,i)=>{X.fillStyle=c;X.beginPath();X.arc(380-i*40,-220,11,0,7);X.fill();});ctx.text(X,'النظام',-330,-206,{family:'body',weight:800,size:38,color:C.mut,align:'center'});
 const rows=[['المالك','ماجد',K(ctx,t,'l20',1)],['النوع','أرض مجانية',K(ctx,t,'l20',3)],['الحالة','',K(ctx,t,'l20',4)]];
 rows.forEach(([a,b,k],i)=>{if(k<=0)return;X.save();X.globalAlpha=w*Math.min(1,k);const y=-80+i*110;X.fillStyle='rgba(255,255,255,0.05)';X.fillRect(-380,y-50,760,90);ctx.text(X,a,300,y+12,{family:'body',weight:700,size:42,color:C.mut,align:'center'});if(b)ctx.text(X,b,-120,y+12,{family:'body',weight:800,size:46,color:C.ink,align:'center'});X.restore();});
 X.restore();}

@@ -7,14 +7,14 @@
  "beatsPerBar": 4,
  "beatOffset": 0,
  "palette": {
-  "bg": "#0f1115",
+  "bg": "#0b4a30",
   "ink": "#f2f0ea",
   "acc": "#e63946",
   "clay": "#b8322d",
   "hi": "#f2c14e",
   "mut": "#8b8f98",
   "sand": "#d9b77a",
-  "card": "#1a1d24"
+  "card": "#125c3c"
  },
  "fonts": {
   "display": "Lalezar",

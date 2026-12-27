@@ -1,8 +1,8 @@
-const C={bg:'#0f1115',ink:'#f2f0ea',acc:'#e63946',mut:'#8b8f98',card:'#1a1d24',sand:'#d9b77a',hi:'#f2c14e',line:'#2a2e38'};
+const C={bg:'#0b4a30',ink:'#f2f0ea',acc:'#ff4d57',mut:'#8b8f98',card:'#125c3c',sand:'#d9b77a',hi:'#f2c14e',line:'#1f6b48'};
 const PC={a:'#4ea8de',m:'#9d8df1',k:'#d9b77a',j:'#e63946'};
 const WS=(ctx,l,i)=>ctx.wordTime(l,i).s;
 const K=(ctx,t,l,i,d=0.3)=>{const s=ctx.wordTime(l,i).s-0.06;return ctx.at(t,s,s+d,'expoOut');};
-function BG(ctx,tint){const X=ctx.X;X.fillStyle=tint||C.bg;X.fillRect(0,0,1080,1920);X.fillStyle='rgba(255,255,255,0.045)';for(let y=180;y<1740;y+=60)for(let x=30;x<1080;x+=60)X.fillRect(x,y,3,3);}
+function BG(ctx,tint){const X=ctx.X;const g=X.createLinearGradient(0,0,0,1920);g.addColorStop(0,tint||'#0f5c3b');g.addColorStop(1,tint||'#083622');X.fillStyle=g;X.fillRect(0,0,1080,1920);X.fillStyle='rgba(255,255,255,0.045)';for(let y=180;y<1740;y+=60)for(let x=30;x<1080;x+=60)X.fillRect(x,y,3,3);}
 function TX(ctx,s,x,y,k,o){if(k<=0)return;const X=ctx.X;X.save();X.globalAlpha=Math.min(1,k);X.translate(x,y+(1-k)*50);const sc=0.95+0.05*Math.min(1,k);X.scale(sc,sc);ctx.text(X,s,0,0,Object.assign({align:'center',family:'body',weight:900,size:90,color:C.ink},o));X.restore();}
 function PILL(ctx,s,x,y,k,o={}){if(k<=0)return;const X=ctx.X,sz=o.size||44;X.save();X.globalAlpha=Math.min(1,k);X.translate(x,y+(1-k)*30);X.font=ctx.font('body',700,sz);const w=X.measureText(s).width+sz*1.4,h=sz*1.85;X.beginPath();X.roundRect(-w/2,-h/2,w,h,h/2);X.fillStyle=o.bg||C.card;X.fill();if(o.line){X.strokeStyle=o.line;X.lineWidth=3;X.stroke();}ctx.text(X,s,0,sz*0.36,{family:'body',weight:700,size:sz,color:o.color||C.ink,align:'center'});X.restore();}
 function PUSH(ctx,x,y,k,f){if(k<=0)return;const X=ctx.X;X.save();X.globalAlpha=Math.min(1,k);X.translate(x,y);const s=0.92+0.08*Math.min(1,k);X.scale(s,s);f(X);X.restore();}
@@ -22,7 +22,7 @@ function stamp(ctx,s,x,y,k,col,size=110,rot=-0.12){if(k<=0)return;const X=ctx.X;
 function shake(ctx,t,t0,amp=14){const k=ctx.prog(t,t0,t0+0.35);if(k<=0||k>=1)return;const a=amp*(1-k);ctx.X.translate(Math.sin(t*90)*a,Math.cos(t*77)*a);}
 
 MOTION.scene({ id:'s9', draw(t,lt,ctx){
-BG(ctx,'#0a0b0e'); const X=ctx.X; shake(ctx,t,WS(ctx,'l17',0),20);
+BG(ctx,'#073020'); const X=ctx.X; shake(ctx,t,WS(ctx,'l17',0),20);
 const q=K(ctx,t,'l16',1,0.3), o=ctx.at(t,WS(ctx,'l17',0)-0.12,WS(ctx,'l17',0),'cubicIn');
 if(q>0&&o<1){TX(ctx,'ولكن',540,640,K(ctx,t,'l16',0)*(1-o),{size:80,color:C.mut});TX(ctx,'كيف استلمها؟',540,960,q*(1-o),{size:140});ctx.text(X,'؟؟',540,1260,{family:'body',weight:900,size:220,color:C.acc,align:'center',alpha:q*(1-o)});}
 if(t<WS(ctx,'l16',1)-0.06) TX(ctx,'ولكن',540,640,K(ctx,t,'l16',0),{size:80,color:C.mut});
