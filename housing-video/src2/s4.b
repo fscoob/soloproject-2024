@@ -1,0 +1,10 @@
+BG(ctx,lt);CAM(ctx,lt);const X=ctx.X;
+TX(ctx,'من تزوج أول؟',540,360,ctx.at(lt,0,0.3,'expoOut'),{size:88});
+const lk=ctx.at(lt,0.05,0.6,'cubicOut');X.save();X.strokeStyle=C.g;X.lineWidth=6;X.lineCap='round';X.beginPath();X.moveTo(950,1000);X.lineTo(950-830*lk,1000);X.stroke();if(lk>0.95){X.fillStyle=C.g;X.beginPath();X.moveTo(105,1000);X.lineTo(135,980);X.lineTo(135,1020);X.fill();}X.restore();
+ctx.text(X,'الزمن',150,1060,{family:'body',weight:700,size:34,color:C.y,align:'center',alpha:lk});
+const nodes=[[840,K(ctx,t,'l5',0,0.35)],[540,K(ctx,t,'l5',4,0.35)],[250,K(ctx,t,'l6',1,0.35)]];
+nodes.forEach(([x,k])=>{if(k>0){X.save();X.globalAlpha=Math.min(1,k);DOT(X,x,1000,C.g,14);X.restore();}});
+AV(ctx,890,820,0.62,C.g,nodes[0][1],null);AV(ctx,790,820,0.62,C.g,K(ctx,t,'l5',1,0.35),null);TX(ctx,'أحمد ومحمد',840,1090,nodes[0][1],{size:40,weight:800});
+AV(ctx,540,820,0.72,C.y,nodes[1][1],null);TX(ctx,'خالد',540,1090,nodes[1][1],{size:40,weight:800});
+AV(ctx,250,820,0.72,C.r,nodes[2][1],null);TX(ctx,'ماجد',250,1090,nodes[2][1],{size:40,weight:800,color:C.r});
+[[840,540,'l5',5,'5 سنوات'],[540,250,'l6',5,'3 سنوات']].forEach(([x1,x2,l,i,s])=>{const b=ctx.at(t,WS(ctx,l,i)-0.15,WS(ctx,l,i)+0.35,'cubicInOut');ARROW(ctx,[[x1,1150],[(x1+x2)/2,1235],[x2,1150]],b,C.y,{w:6});PILL(ctx,s,(x1+x2)/2,1300,K(ctx,t,l,i,0.35),{size:42});});

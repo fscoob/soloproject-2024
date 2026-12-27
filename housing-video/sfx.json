@@ -1,7 +1,7 @@
 [
  {"type":"whoosh","at":"scene:s2","gain":0.35},{"type":"whoosh","at":"scene:s3","gain":0.3},{"type":"whoosh","at":"scene:s4","gain":0.3},
  {"type":"whoosh","at":"scene:s5","gain":0.3},{"type":"whoosh","at":"scene:s6","gain":0.3},{"type":"whoosh","at":"scene:s7","gain":0.3},
- {"type":"whoosh","at":"scene:s8","gain":0.3},{"type":"glitch","at":"scene:s9","gain":0.3},{"type":"whoosh","at":"scene:s11","gain":0.3},
+ {"type":"whoosh","at":"scene:s8","gain":0.3},{"type":"whoosh","at":"scene:s9","gain":0.3},{"type":"whoosh","at":"scene:s11","gain":0.3},
  {"type":"whoosh","at":"scene:s12","gain":0.3},{"type":"whoosh","at":"scene:s13","gain":0.3},{"type":"whoosh","at":"scene:s14","gain":0.3},{"type":"whoosh","at":"scene:s15","gain":0.3},
  {"type":"pop","at":"word:l1:5","gain":0.4},
  {"type":"tick","at":"word:l3:0","gain":0.35},{"type":"tick","at":"word:l3:1","gain":0.35},{"type":"tick","at":"word:l3:2","gain":0.35},{"type":"tick","at":"word:l3:3","gain":0.35},

@@ -1,0 +1,12 @@
+BG(ctx,lt);CAM(ctx,lt);const X=ctx.X;
+TX(ctx,'ينتظرون أدوارهم',540,370,K(ctx,t,'l13',4),{size:84});
+const g=K(ctx,t,'l15',1,0.3);
+CARD(ctx,160,1000,230,220,ctx.at(lt,0,0.3,'expoOut'),{border:g>0?C.r:null,bw:6,f:Y=>land(Y,0.7,g>0?C.r:C.g)});
+AV(ctx,450,1000,0.8,C.g,ctx.at(lt,0,0.3,'expoOut'),'أحمد');AV(ctx,640,1000,0.8,C.g,ctx.at(lt,0.05,0.35,'expoOut'),'محمد');
+LINK(ctx,560,1000,530,1000,1,C.y,{noEnd:true});
+CARD(ctx,545,760,150,60,K(ctx,t,'l13',4,0.35),{r:30,f:Y=>{Y.save();Y.translate(-40,0);clock(Y,0.25,C.g,ctx.prog(t,WS(ctx,'l13',4),WS(ctx,'l14',0)));Y.restore();ctx.text(Y,'...',22,10,{family:'body',weight:900,size:40,color:C.g,align:'center'});}});
+const ent=K(ctx,t,'l14',1,0.35),j0=WS(ctx,'l14',4)-0.1,jk=ctx.at(t,j0,j0+0.6,'cubicInOut');
+ARROW(ctx,[[860,900],[600,640],[350,900]],ctx.at(t,j0-0.3,j0+0.2,'cubicInOut'),C.r,{dash:true,w:6});
+const jx=860+(345-860)*jk,jy=1000-Math.sin(Math.PI*jk)*340;AV(ctx,jx,jy,0.8,C.r,ent,'ماجد',{nc:C.r});
+PILL(ctx,'تزوج بعدهم',540,560,K(ctx,t,'l14',4),{v:'r',size:42});
+PILL(ctx,'استلم أرض مجانية',540,1340,g,{v:'r',size:52,icon:(Y,s)=>WARN(Y,s/60,true)});
