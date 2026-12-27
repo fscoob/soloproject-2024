@@ -1,0 +1,12 @@
+[
+ {"type":"whoosh","at":"scene:s2","gain":0.35},{"type":"whoosh","at":"scene:s3","gain":0.3},{"type":"whoosh","at":"scene:s4","gain":0.3},
+ {"type":"whoosh","at":"scene:s5","gain":0.3},{"type":"whoosh","at":"scene:s6","gain":0.3},{"type":"whoosh","at":"scene:s7","gain":0.3},
+ {"type":"whoosh","at":"scene:s8","gain":0.3},{"type":"glitch","at":"scene:s9","gain":0.3},{"type":"whoosh","at":"scene:s11","gain":0.3},
+ {"type":"whoosh","at":"scene:s12","gain":0.3},{"type":"whoosh","at":"scene:s13","gain":0.3},{"type":"whoosh","at":"scene:s14","gain":0.3},{"type":"whoosh","at":"scene:s15","gain":0.3},
+ {"type":"pop","at":"word:l1:5","gain":0.4},
+ {"type":"tick","at":"word:l3:0","gain":0.35},{"type":"tick","at":"word:l3:1","gain":0.35},{"type":"tick","at":"word:l3:2","gain":0.35},{"type":"tick","at":"word:l3:3","gain":0.35},
+ {"type":"pop","at":"word:l5:5","gain":0.35},{"type":"pop","at":"word:l6:5","gain":0.35},
+ {"type":"pop","at":"word:l8:4","gain":0.35},{"type":"swoosh-pass","at":"word:l14:5","gain":0.35},{"type":"pop","at":"word:l15:1","gain":0.35},
+ {"type":"riser","at":"word:l17:0","gain":0.3},{"type":"pop","at":"word:l18:1","gain":0.5},
+ {"type":"pop","at":"word:l20:5","gain":0.4},{"type":"pop","at":"word:l25:6","gain":0.4},{"type":"pop","at":"word:l27:0","gain":0.4},{"type":"pop","at":"word:l30:6","gain":0.45}
+]

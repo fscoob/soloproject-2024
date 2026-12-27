@@ -1,0 +1,274 @@
+{
+ "name": "الدعم السكني — قصة",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "bpm": 96,
+ "beatsPerBar": 4,
+ "beatOffset": 0,
+ "palette": {
+  "bg": "#0f1115",
+  "ink": "#f2f0ea",
+  "acc": "#e63946",
+  "clay": "#b8322d",
+  "hi": "#f2c14e",
+  "mut": "#8b8f98",
+  "sand": "#d9b77a",
+  "card": "#1a1d24"
+ },
+ "fonts": {
+  "display": "Lalezar",
+  "body": "Tajawal",
+  "num": "Inter"
+ },
+ "post": {
+  "grain": 0.04,
+  "vignette": 0.3
+ },
+ "timing": {
+  "keepOriginal": true,
+  "snap": "none",
+  "startPad": 0.35,
+  "tail": 2.2
+ },
+ "music": {
+  "key": "D",
+  "scale": "minor",
+  "progression": [
+   0,
+   5,
+   3,
+   4
+  ],
+  "level": -13,
+  "duck": -6,
+  "top": {
+   "hat": 9,
+   "pluck": 0
+  }
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "at": 0
+  },
+  {
+   "name": "build",
+   "at": "line:l9"
+  },
+  {
+   "name": "stop",
+   "at": "line:l17"
+  },
+  {
+   "name": "drop",
+   "at": "line:l18"
+  },
+  {
+   "name": "break",
+   "at": "line:l26"
+  },
+  {
+   "name": "outro",
+   "at": "line:l30"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "file": "scenes/s1.js",
+   "lines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "s2",
+   "file": "scenes/s2.js",
+   "lines": [
+    "l2",
+    "l3"
+   ],
+   "transition": {
+    "type": "cut",
+    "dur": 0.35
+   }
+  },
+  {
+   "id": "s3",
+   "file": "scenes/s3.js",
+   "lines": [
+    "l4"
+   ],
+   "transition": {
+    "type": "push",
+    "dur": 0.35,
+    "dir": "ltr"
+   }
+  },
+  {
+   "id": "s4",
+   "file": "scenes/s4.js",
+   "lines": [
+    "l5",
+    "l6"
+   ],
+   "transition": {
+    "type": "wipe",
+    "dur": 0.35,
+    "dir": "down"
+   }
+  },
+  {
+   "id": "s5",
+   "file": "scenes/s5.js",
+   "lines": [
+    "l7",
+    "l8"
+   ],
+   "transition": {
+    "type": "push",
+    "dur": 0.35,
+    "dir": "rtl"
+   }
+  },
+  {
+   "id": "s6",
+   "file": "scenes/s6.js",
+   "lines": [
+    "l9",
+    "l10",
+    "l11"
+   ],
+   "transition": {
+    "type": "zoom",
+    "dur": 0.35
+   }
+  },
+  {
+   "id": "s7",
+   "file": "scenes/s7.js",
+   "lines": [
+    "l12"
+   ],
+   "transition": {
+    "type": "wipe",
+    "dur": 0.35,
+    "dir": "ltr"
+   }
+  },
+  {
+   "id": "s8",
+   "file": "scenes/s8.js",
+   "lines": [
+    "l13",
+    "l14",
+    "l15"
+   ],
+   "transition": {
+    "type": "push",
+    "dur": 0.35,
+    "dir": "down"
+   }
+  },
+  {
+   "id": "s9",
+   "file": "scenes/s9.js",
+   "lines": [
+    "l16",
+    "l17"
+   ],
+   "transition": {
+    "type": "glitch",
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "s10",
+   "file": "scenes/s10.js",
+   "lines": [
+    "l18",
+    "l19"
+   ],
+   "transition": {
+    "type": "flash",
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "s11",
+   "file": "scenes/s11.js",
+   "lines": [
+    "l20",
+    "l21"
+   ],
+   "transition": {
+    "type": "wipe",
+    "dur": 0.35,
+    "dir": "ltr"
+   }
+  },
+  {
+   "id": "s12",
+   "file": "scenes/s12.js",
+   "lines": [
+    "l22"
+   ],
+   "transition": {
+    "type": "push",
+    "dur": 0.35,
+    "dir": "down"
+   }
+  },
+  {
+   "id": "s13",
+   "file": "scenes/s13.js",
+   "lines": [
+    "l23",
+    "l24",
+    "l25"
+   ],
+   "transition": {
+    "type": "zoom",
+    "dur": 0.35
+   }
+  },
+  {
+   "id": "s14",
+   "file": "scenes/s14.js",
+   "lines": [
+    "l26"
+   ],
+   "transition": {
+    "type": "wipe",
+    "dur": 0.35,
+    "dir": "up"
+   }
+  },
+  {
+   "id": "s15",
+   "file": "scenes/s15.js",
+   "lines": [
+    "l27",
+    "l28",
+    "l29"
+   ],
+   "transition": {
+    "type": "push",
+    "dur": 0.35,
+    "dir": "ltr"
+   }
+  },
+  {
+   "id": "s16",
+   "file": "scenes/s16.js",
+   "lines": [
+    "l30"
+   ],
+   "transition": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "minDur": 4.5
+  }
+ ]
+}
